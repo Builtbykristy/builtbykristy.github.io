@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AC Repair in Orlando, Open 24 Hours | Sample design</title>
+<meta name="description" content="Sample website design for a 24-hour air conditioning contractor in downtown Orlando. Prepared by Built by Kristy.">
+<meta name="theme-color" content="#14202e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script id="site-config">
+/*
+  SITE CONFIG: every business detail for this demo lives in this one block.
+  Swap a value, save, refresh. Nothing else in the site needs editing.
+  DEMO: phone and email are placeholders. Reviews are real (Google), quoted word for word.
+*/
+window.SITE = {
+  name: "Baker Air Conditioning",
+  shortName: "Baker Air",
+  tagline: "Air conditioning, Orlando",
+  city: "Orlando",
+
+  phone: "(407) 555-0187",          // placeholder for the demo
+  phoneHref: "+14075550187",
+  email: "hello@example.com",       // placeholder for the demo
+
+  address: {
+    street: "200 E Robinson St",
+    city: "Orlando",
+    state: "FL",
+    zip: "32801"
+  },
+
+  hours: "Open 24 hours, 7 days a week",
+  hoursShort: "Open 24 hours",
+
+  licence: "",                      // empty shows "Licence # [to confirm]"
+
+  rating: "5.0",
+  reviewCount: 24,
+  reviewsUrl: "https://www.google.com/maps/place/BAKER+AIR+CONDITIONING/@28.5454545,-81.3754977,17z/data=!3m1!4b1!4m6!3m5!1s0x61043de0ac35d479:0x25e238f7810e9839!8m2!3d28.5454545!4d-81.3754977!16s%2Fg%2F11yb1xvkbf",
+  mapEmbed: "https://maps.google.com/maps?q=BAKER%20AIR%20CONDITIONING%2C%20200%20E%20Robinson%20St%2C%20Orlando%2C%20FL%2032801&z=15&output=embed",
+
+  // Real Google reviews, quoted exactly. First name only.
+  reviews: [
+    {
+      name: "Courteney",
+      when: "a year ago",
+      text: "These guys are great and really helped my sister and brother in-law out. They came same day to inspect the issue , the estimate was reasonable, and they were easy to talk to and very knowledgeable - Baker AIR Conditioning  had everything working for them in no time, which is important here in Florida!"
+    },
+    { name: "Joseph", when: "a year ago", text: "great service, knowledgeable staff" },
+    { name: "Will", when: "a year ago", text: "Good business. I would recommend others to the business.", extra: "Price assessment: Great price" }
+  ]
+};
+</script>
+<style>
+:root{
+  --ink:#14202e;
+  --ink-2:#1f3044;
+  --ink-3:#2d4560;
+  --body:#3e4a58;
+  --mute:#5b6675;
+  --paper:#fbf8f3;
+  --cream:#f3ead9;
+  --cream-2:#e9dcc4;
+  --white:#ffffff;
+  --mint:#c6ebda;
+  --mint-deep:#1d6b57;
+  --frost:#e3eef5;
+  --sun:#f2c14e;
+  --sun-hi:#f7d27a;
+  --on-ink:#f3f0ea;
+  --on-ink-mute:#b9c3cf;
+  --line:#e4dccd;
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:30px;--pill:999px;
+  --shadow:0 18px 40px -20px rgba(20,32,46,.4);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Geist",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --wrap:min(1200px,100% - 2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink-3) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--body);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.on-ink :focus-visible,.night :focus-visible,footer :focus-visible{outline-color:var(--sun)}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--sun);color:var(--ink);padding:.6rem 1rem;border-radius:var(--pill);font-weight:600;z-index:100;text-decoration:none}
+.skip:focus{top:1rem}
+.tbc{background:#fff3c4;color:#6b4b00;border-radius:6px;padding:0 .35em;font-weight:500}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.45rem;border-radius:var(--pill);font:600 1rem/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s var(--ease),color .25s}
+.btn-ink{background:var(--ink);color:var(--white)}
+.btn-ink:hover{background:var(--ink-3);transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(20,32,46,.7)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:var(--sun-hi);transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(242,193,78,.8)}
+.btn-line{background:rgba(255,255,255,.72);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(20,32,46,.22)}
+.btn-line:hover{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* Sample banner + header */
+.top{position:relative;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.sample{background:var(--ink);color:var(--on-ink);font-size:.82rem;line-height:1.35;text-align:center;padding:.5rem 1rem}
+.sample a{color:var(--sun);font-weight:600}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.8rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font:600 1.15rem/1 var(--sans);letter-spacing:-.02em}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--sun);flex:none}
+.brand-mark svg{width:20px;height:20px}
+.brand small{display:block;font:500 .72rem/1.2 var(--sans);letter-spacing:.01em;color:var(--mute);margin-top:3px}
+.nav-links{display:none;gap:1.75rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--sun);text-underline-offset:7px}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.nav .btn{min-height:46px;padding:.55rem 1.05rem;font-size:.95rem}
+.nav .book-btn{display:none}
+.menu-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px rgba(20,32,46,.18);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.menu-btn .icon{width:22px;height:22px}
+.menu{position:absolute;left:1.25rem;right:1.25rem;top:calc(100% - .25rem);background:var(--white);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:.5rem;display:none}
+.menu.open{display:block}
+.menu a{display:block;padding:.9rem 1rem;border-radius:var(--r-sm);text-decoration:none;color:var(--ink);font-weight:500}
+.menu a:hover{background:var(--cream)}
+.nav{position:relative}
+@media (min-width:960px){.nav-links{display:flex}.menu-btn,.menu{display:none!important}.nav .book-btn{display:inline-flex}}
+@media (max-width:600px){.brand small{display:none}.brand{white-space:nowrap}}
+@media (max-width:380px){.nav .call-btn .num{display:none}.nav .call-btn::after{content:"Call"}}
+
+/* Hero: heat-to-cool split. Photo starts sun-baked, cools as the readout drops 96° to 72° */
+.hero{position:relative;overflow:hidden;isolation:isolate;color:var(--ink)}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 10% 100%,#d4e7f3 0%,rgba(212,231,243,0) 70%),linear-gradient(180deg,#f2f8fc,#e1edf6)}
+.hero-warm{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 10% 100%,#ffc994 0%,rgba(255,201,148,0) 70%),linear-gradient(180deg,#fff3e6,#ffdcb8);transition:opacity 2.6s cubic-bezier(.45,0,.2,1)}
+.hero.cooled .hero-warm{opacity:0}
+.breeze{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s 1.6s}
+.hero.cooled .breeze{opacity:.55}
+.breeze path{fill:none;stroke:#8fbedc;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:120 900;animation:flow 11s linear infinite}
+.breeze path:nth-child(2){animation-duration:14s;animation-delay:-5s;stroke:#a9cfe6}
+.breeze path:nth-child(3){animation-duration:12s;animation-delay:-8s}
+@keyframes flow{from{stroke-dashoffset:1020}to{stroke-dashoffset:0}}
+.hero-inner{display:grid}
+.hero-copy{padding:3rem 1.25rem 3.25rem;align-self:center}
+.hero h1{font-weight:600;font-size:clamp(2.9rem,8vw,5.4rem);line-height:.98;letter-spacing:-.04em}
+.hero h1 em.s{font-size:1.08em;letter-spacing:-.02em;color:var(--ink-2)}
+.hero-lede{max-width:33rem;margin-top:1.5rem;font-size:clamp(1.07rem,1.6vw,1.22rem);line-height:1.6;color:var(--body)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.9rem;font-size:.94rem;color:var(--body)}
+.hero-meta>span,.hero-meta>a{display:inline-flex;align-items:center;gap:.45rem}
+.hero-meta a{text-decoration:none;color:var(--ink);font-weight:600}
+.hero-meta a:hover{text-decoration:underline}
+.hero-meta .icon{color:var(--ink-3)}
+.stars{display:flex;gap:2px;color:#e0a910}
+.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.hero-meta .stars svg{width:14px;height:14px}
+.open-now{color:var(--ink);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#22a05a;box-shadow:0 0 0 4px rgba(34,160,90,.18)}
+.hero-art{position:relative;min-height:460px;background:#c9d9e4}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 35%}
+.heat{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,122,40,.62),rgba(255,184,92,.4) 60%,rgba(255,150,60,.5));mix-blend-mode:multiply;transition:opacity 2.6s cubic-bezier(.45,0,.2,1)}
+.chill{position:absolute;inset:0;background:linear-gradient(200deg,rgba(90,160,210,.22),rgba(20,32,46,.25));opacity:0;transition:opacity 2.6s .4s cubic-bezier(.45,0,.2,1)}
+.hero.cooled .heat{opacity:0}
+.hero.cooled .chill{opacity:1}
+.readout{position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2.5rem);width:min(340px,calc(100% - 2rem));background:var(--ink);color:var(--on-ink);border-radius:var(--r-lg);padding:1.2rem 1.4rem 1.15rem;box-shadow:0 30px 60px -22px rgba(10,16,24,.6)}
+.r-label{display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;font-weight:500;color:var(--on-ink-mute)}
+.r-label b{font-weight:600;color:#ffb27a;transition:color .6s}
+.hero.cooled .r-label b{color:#8fd3ee}
+.r-num{display:block;font:600 clamp(4.2rem,9vw,6rem)/1 var(--sans);letter-spacing:-.045em;color:var(--white);font-variant-numeric:tabular-nums;margin:.35rem 0 .85rem}
+.r-num sup{font-size:.36em;vertical-align:1.25em;margin-left:.06em;letter-spacing:0;color:var(--on-ink-mute)}
+.rail{position:relative;height:8px;border-radius:var(--pill);background:rgba(255,255,255,.14)}
+.rail-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:inherit;background:#ff9f43}
+.knob{position:absolute;top:50%;left:100%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--white);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.rail-scale{display:flex;justify-content:space-between;margin-top:.55rem;font-size:.76rem;color:var(--on-ink-mute);font-variant-numeric:tabular-nums}
+@media (min-width:1024px){
+  .hero-inner{grid-template-columns:1.08fr .92fr;min-height:min(calc(100vh - 100px),820px)}
+  .hero-copy{padding:5rem 3.5rem 5rem max(1.25rem,calc((100vw - 1200px)/2))}
+  .hero-art{min-height:100%}
+  .hero h1{font-size:clamp(3.4rem,5.6vw,5.4rem)}
+}
+@media (max-width:1023px){.hero-art{aspect-ratio:4/3.4;min-height:0}}
+@media (max-width:600px){.hero-art{aspect-ratio:auto;height:480px}}
+@media (max-width:480px){.hero-copy{padding-top:2.25rem}.hero-ctas .btn{flex:1 1 100%}}
+
+/* Night band: live Orlando clock */
+.night{position:relative;color:var(--on-ink);background:var(--ink);overflow:hidden;isolation:isolate}
+.night-photo{position:absolute;inset:0;z-index:-2}
+.night-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.night::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,32,46,.96) 0%,rgba(20,32,46,.86) 45%,rgba(20,32,46,.35) 100%)}
+.night .wrap{padding:clamp(4.5rem,10vw,8rem) 0;display:grid;gap:2rem}
+.night h2{color:var(--white);font-size:clamp(2.2rem,5.6vw,4.2rem);line-height:1.02;letter-spacing:-.035em;max-width:16ch}
+.night h2 .clock{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}
+.night p{max-width:34rem;font-size:1.14rem;color:var(--on-ink-mute)}
+.night .row-ctas{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.night .btn-line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.night .btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--white);background:rgba(255,255,255,.06)}
+@media (max-width:767px){.night::before{background:linear-gradient(180deg,rgba(20,32,46,.8),rgba(20,32,46,.94))}}
+
+/* Sections */
+section{scroll-margin-top:1rem}
+.sec{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.sec-head{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,5vw,3.5rem)}
+.h2{font-weight:600;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1;letter-spacing:-.035em}
+.sec-head p{max-width:36rem;font-size:1.12rem}
+@media (min-width:900px){.sec-head{grid-template-columns:1fr 1fr;align-items:end;gap:3rem}}
+
+/* Problems */
+.probs-grid{display:grid;gap:2.5rem;align-items:start}
+.probs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.probs li{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.1rem;padding:1.4rem .1rem;border-bottom:1px solid var(--line)}
+.probs .ic{grid-row:span 2;color:var(--ink-3);padding-top:.15rem}
+.probs .ic .icon{width:28px;height:28px;stroke-width:1.75}
+.probs h3{font-size:clamp(1.2rem,2.4vw,1.5rem);letter-spacing:-.02em;line-height:1.2}
+.probs p{color:var(--body)}
+.probs-photo{border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,var(--frost),#c9dce8);position:relative}
+.probs-photo img{width:100%;height:100%;object-fit:cover}
+.probs-photo figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;background:rgba(255,255,255,.94);border-radius:var(--r-md);padding:1rem 1.15rem;color:var(--ink);font-weight:500;line-height:1.45}
+@media (min-width:900px){.probs-grid{grid-template-columns:1.2fr .8fr;gap:4.5rem}.probs-photo{position:sticky;top:2rem}}
+
+/* Services: signature blocks */
+.svc-grid{display:grid;gap:1rem}
+.tile{border-radius:var(--r-xl);padding:clamp(1.5rem,3vw,2.25rem);display:flex;flex-direction:column;gap:.75rem;position:relative;overflow:hidden;min-height:230px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(20,32,46,.55)}
+.tile h3{font-size:clamp(1.45rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.05}
+.tile p{max-width:30rem}
+.tile .badge{margin-bottom:auto}
+.tile .h-ic{display:flex;align-items:center;gap:.6rem;font-size:clamp(1.3rem,2.2vw,1.6rem)}
+.tile .h-ic .icon{width:1.1em;height:1.1em;color:var(--ink-3)}
+.t-heat p,.t-duct p,.t-thermo p{margin-top:auto}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;padding:.35rem .75rem;border-radius:var(--pill)}
+.t-repair{background:var(--ink);color:var(--on-ink-mute)}
+.t-repair h3{color:var(--white);font-size:clamp(2rem,4.2vw,3.1rem)}
+.t-repair .ti{background:var(--sun);color:var(--ink)}
+.t-repair .badge{background:var(--sun);color:var(--ink)}
+.t-repair .btn{align-self:flex-start;margin-top:.75rem}
+.t-install{background:var(--mint);color:#24433a}
+.t-install .ti{background:rgba(255,255,255,.7);color:var(--ink)}
+.t-install .badge{background:var(--ink);color:var(--white)}
+.t-tune{background:var(--sun);color:#3d3214}
+.t-tune .ti{background:rgba(255,255,255,.55);color:var(--ink)}
+.t-tune .badge{background:var(--white);color:var(--ink)}
+.t-heat{background:var(--cream)}
+.t-heat .ti,.t-duct .ti,.t-thermo .ti{background:var(--white);color:var(--ink)}
+.t-duct{background:var(--frost)}
+.t-thermo{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (min-width:768px){.svc-grid{grid-template-columns:repeat(6,1fr)}.t-repair,.t-install,.t-tune{grid-column:span 3}.t-heat,.t-duct,.t-thermo{grid-column:span 2}}
+@media (min-width:1024px){.t-repair{grid-column:1/span 3;grid-row:1/span 2;min-height:480px}.t-install,.t-tune{grid-column:4/span 3}}
+
+/* Straight answers */
+.answers{background:var(--cream)}
+.ans-grid{display:grid;gap:2.5rem;align-items:center}
+.ans-photo{border-radius:var(--r-xl);overflow:hidden;aspect-ratio:16/11;background:linear-gradient(135deg,var(--cream-2),#ddc9a7)}
+.ans-photo img{width:100%;height:100%;object-fit:cover}
+.qa{margin:2rem 0 0;display:grid;gap:0}
+.qa div{padding:1.25rem 0;border-top:1px solid rgba(20,32,46,.14)}
+.qa div:last-child{border-bottom:1px solid rgba(20,32,46,.14)}
+.qa dt{font-weight:600;color:var(--ink);font-size:1.15rem;display:flex;gap:.6rem;align-items:center}
+.qa dt .icon{color:var(--mint-deep)}
+.qa dd{margin:.4rem 0 0 1.75rem;max-width:36rem}
+@media (min-width:900px){.ans-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem}.ans-photo{aspect-ratio:4/5}}
+
+/* Reviews */
+.reviews{background:var(--mint);color:var(--ink)}
+.score{display:flex;align-items:flex-end;gap:1.25rem;flex-wrap:wrap}
+.score b{font:600 clamp(5rem,14vw,8.5rem)/.8 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+.score .stars{color:var(--ink)}
+.score .stars svg{width:22px;height:22px}
+.score p{font-weight:600;margin-top:.5rem;color:var(--ink)}
+.rev-grid{display:grid;gap:1.25rem}
+.rev{margin:0;background:var(--white);border-radius:var(--r-xl);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:0 18px 40px -26px rgba(20,32,46,.5)}
+.rev blockquote{margin:0;font-size:1.08rem;line-height:1.6;color:var(--ink)}
+.rev.big blockquote{font:400 clamp(1.55rem,3vw,2.15rem)/1.22 var(--serif);letter-spacing:-.005em}
+.rev .stars{color:#e0a910}
+.rev .extra{align-self:flex-start;font-size:.85rem;font-weight:600;background:var(--frost);color:var(--ink);padding:.3rem .7rem;border-radius:var(--pill)}
+.who{display:flex;align-items:center;gap:.75rem;margin-top:auto}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 1rem var(--sans);color:var(--ink);background:var(--cream)}
+.who b{display:block;color:var(--ink);font-weight:600}
+.who span{font-size:.86rem;color:var(--mute)}
+.g{width:18px;height:18px;margin-left:auto;flex:none}
+.rev-foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:2rem;color:var(--ink)}
+@media (min-width:900px){.rev-grid{grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto}.rev.big{grid-row:span 2;padding:2.75rem}}
+
+/* Visit + map */
+.area-grid{display:grid;gap:1.25rem}
+.map{border-radius:var(--r-xl);overflow:hidden;background:var(--frost);min-height:380px;box-shadow:inset 0 0 0 1px var(--line)}
+.map iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
+.info{background:var(--white);border-radius:var(--r-xl);padding:2rem;display:flex;flex-direction:column;gap:1.6rem;box-shadow:inset 0 0 0 1px var(--line)}
+.info h3{font-size:1.35rem;letter-spacing:-.02em}
+.always{display:flex;align-items:center;gap:1rem;background:var(--ink);color:var(--white);border-radius:var(--r-lg);padding:1.1rem 1.25rem}
+.always b{font:400 2.6rem/1 var(--serif);font-style:italic;color:var(--sun)}
+.always span{line-height:1.35;color:var(--on-ink)}
+.contact-list{display:grid;gap:.85rem;margin:0;padding:0;list-style:none}
+.contact-list a,.contact-list li{display:flex;align-items:flex-start;gap:.7rem;color:var(--ink);text-decoration:none;font-weight:500}
+.contact-list .icon{margin-top:.2em;color:var(--ink-3)}
+.contact-list a:hover{text-decoration:underline}
+@media (min-width:900px){.area-grid{grid-template-columns:1.5fr 1fr}.map,.map iframe{min-height:100%}}
+
+/* Book */
+.book{background:var(--frost)}
+.book-grid{display:grid;gap:2.5rem}
+.form{background:var(--white);border-radius:var(--r-xl);padding:clamp(1.5rem,4vw,2.5rem);display:grid;gap:1.1rem;box-shadow:0 24px 50px -34px rgba(20,32,46,.5)}
+.row{display:grid;gap:1.1rem}
+@media (min-width:640px){.row{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:600;color:var(--ink);font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);padding:.85rem 1rem;min-height:52px;caret-color:var(--ink);transition:border-color .2s,box-shadow .2s,background-color .2s;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#5a6470}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#cdbfa6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--white);box-shadow:0 0 0 4px rgba(242,193,78,.45)}
+.field[data-invalid] input{border-color:#b3261e;background:#fff7f6}
+.err{font-size:.86rem;color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%}
+.form .btn[disabled]{opacity:.6;cursor:progress}
+.note{font-size:.86rem;color:var(--mute);text-align:center}
+.done{display:none;text-align:center;padding:2rem 1rem}
+.done.show{display:block}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 1rem;color:var(--ink)}
+.done h3{font-size:1.6rem;letter-spacing:-.03em}
+.done p{margin-top:.5rem}
+.book-side p{font-size:1.12rem;margin-top:1rem;max-width:30rem}
+.book-side .call{display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;font:600 clamp(1.6rem,3vw,2.4rem)/1 var(--sans);letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.book-side .call:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px}
+.book-side small{display:block;margin-top:.6rem;color:var(--mute);font-size:.92rem}
+@media (min-width:900px){.book-grid{grid-template-columns:.85fr 1.15fr;gap:4.5rem;align-items:start}}
+
+/* Footer */
+footer{background:var(--ink);color:var(--on-ink-mute);padding:3.5rem 0 6.5rem;font-size:.93rem}
+footer .wrap{display:grid;gap:1.75rem}
+footer .brand{color:var(--white)}
+footer .brand small{color:var(--on-ink-mute)}
+footer .brand-mark{background:var(--sun);color:var(--ink)}
+.foot-row{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;justify-content:space-between;align-items:flex-start}
+footer a{color:var(--white)}
+.demo-note{border-top:1px solid rgba(255,255,255,.14);padding-top:1.25rem;font-size:.86rem}
+.demo-note a{color:var(--sun);font-weight:600}
+
+/* Mobile call bar */
+.callbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:30;display:flex;gap:.5rem;padding:.5rem;background:rgba(255,255,255,.95);border-radius:var(--pill);box-shadow:0 12px 30px -10px rgba(20,32,46,.4),inset 0 0 0 1px var(--line);transform:translateY(140%);transition:transform .5s var(--ease)}
+.callbar.show{transform:none}
+.callbar .btn{flex:1;min-height:48px;padding:.6rem .8rem;font-size:.95rem}
+@media (min-width:960px){.callbar{display:none}footer{padding-bottom:3.5rem}}
+
+/* Reveal: hero only, once */
+.js .hero .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .hero .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .hero .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="gmark" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="top">
+  <p class="sample">Sample design prepared for <span data-k="name"></span> by <a href="https://builtbykristy.com">Built by Kristy</a>.</p>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark"><svg class="icon"><use href="#i-snow"/></svg></span><span><span data-k="shortName"></span><small data-k="tagline"></small></span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#answers">Questions</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ink call-btn" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span class="num" data-k="phone"></span></a>
+        <a class="btn btn-line book-btn" href="#book">Book a visit</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <div class="menu" id="menu">
+      <a href="#services">Services</a>
+      <a href="#answers">Questions</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit &amp; hours</a>
+      <a href="#book">Book a visit</a>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-warm" aria-hidden="true"></div>
+  <svg class="breeze" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-100 260 C 300 180, 520 360, 860 270 S 1340 160, 1560 250"/>
+    <path d="M-100 520 C 260 460, 600 620, 920 530 S 1300 430, 1560 520"/>
+    <path d="M-100 760 C 340 680, 620 840, 980 740 S 1320 660, 1560 750"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="reveal">Hot house? We&rsquo;re up, <em class="s">day or night.</em></h1>
+      <p class="hero-lede reveal">Downtown Orlando&rsquo;s round-the-clock AC crew. Same-day repairs, free estimates on new systems and honest advice, from a team our neighbors rate 5 stars.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-ink" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call <span data-k="phone"></span></a>
+        <a class="btn btn-line" href="#book">Book a service call<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-meta reveal">
+        <span class="open-now"><i class="dot" aria-hidden="true"></i>Open now · 24 hours</span>
+        <a href="#reviews" data-rating-label><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span data-k="rating"></span> · <span data-k="reviewCount"></span> Google reviews</a>
+        <span><svg class="icon"><use href="#i-pin"/></svg><span data-k="address.street"></span></span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="images/tech.jpg" alt="Technician checking refrigerant pressure on an outdoor AC unit" width="1100" height="1650" fetchpriority="high">
+      <div class="heat" aria-hidden="true"></div>
+      <div class="chill" aria-hidden="true"></div>
+      <div class="readout" role="img" aria-label="Indoor temperature dropping from 96 to 72 degrees">
+        <span class="r-label" aria-hidden="true"><span>Indoor temperature</span><b id="tempLabel">Before we arrive</b></span>
+        <span class="r-num" aria-hidden="true"><span id="temp">96</span><sup>°F</sup></span>
+        <div class="rail" aria-hidden="true"><i class="rail-fill" id="railFill"></i><i class="knob" id="knob"></i></div>
+        <div class="rail-scale" aria-hidden="true"><span>72°</span><span>84°</span><span>96°</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" aria-labelledby="night-title">
+  <div class="night-photo" aria-hidden="true"><img src="images/dusk.jpg" alt="" width="1800" height="1013" loading="lazy"></div>
+  <div class="wrap">
+    <h2 id="night-title">It&rsquo;s <span class="clock" id="clock">late</span> in Orlando. We&rsquo;re still answering.</h2>
+    <p>Florida heat doesn&rsquo;t keep office hours, so neither do we. Whether the AC quits at lunch or at 2 AM, call and we&rsquo;ll get someone headed your way.</p>
+    <div class="row-ctas">
+      <a class="btn btn-sun" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call <span data-k="phone"></span></a>
+      <a class="btn btn-line" href="#book">Or book online</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="problems" aria-labelledby="prob-title">
+  <div class="wrap probs-grid">
+    <div>
+      <div class="sec-head" style="grid-template-columns:1fr">
+        <h2 class="h2" id="prob-title">Sound familiar?</h2>
+        <p>Most calls start with one of these. Each one is fixable, and the sooner it&rsquo;s looked at, the smaller the repair tends to be.</p>
+      </div>
+      <ul class="probs">
+        <li><span class="ic"><svg class="icon"><use href="#i-sun"/></svg></span><h3>It&rsquo;s running, but blowing warm air</h3><p>Often a refrigerant leak, a failed capacitor or a frozen coil. We test, find it and fix it.</p></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-drop"/></svg></span><h3>Water pooling by the indoor unit</h3><p>Usually a clogged drain line. Left alone it can damage floors and ceilings, so it&rsquo;s worth a quick visit.</p></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-power"/></svg></span><h3>It won&rsquo;t turn on at all</h3><p>Could be the thermostat, a tripped safety switch or a worn part. We check the simple things first.</p></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-sound"/></svg></span><h3>Buzzing, rattling or a burning smell</h3><p>Switch the system off and call us. Noises and smells are early warnings worth catching.</p></li>
+      </ul>
+    </div>
+    <figure class="probs-photo" style="margin:0">
+      <img src="images/palm-house.jpg" alt="A pastel Florida home with palm trees at dusk" width="1200" height="1800" loading="lazy">
+      <figcaption>Homes here run their AC most of the year. A small fix now saves a big one in August.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="svc-title">Everything that keeps you cool.</h2>
+      <p>Repairs, new systems and the regular care in between. Tell us what&rsquo;s going on and we&rsquo;ll recommend the simplest fix that works.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="tile t-repair">
+        <span class="badge"><svg class="icon"><use href="#i-clock"/></svg>Same-day repair</span>
+        <h3>AC repair</h3>
+        <p>No cooling, weak airflow, leaks, noises or a system that keeps shutting off. Call any hour and we&rsquo;ll aim to have you cool again the same day.</p>
+        <a class="btn btn-sun" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call for a repair</a>
+      </article>
+      <article class="tile t-install">
+        <span class="badge">Free estimate</span>
+        <h3>New AC systems</h3>
+        <p>When a repair no longer makes sense, we&rsquo;ll quote a properly sized, efficient replacement. The estimate is free.</p>
+      </article>
+      <article class="tile t-tune">
+        <span class="badge">Tune-up special</span>
+        <h3>Tune-ups</h3>
+        <p>A yearly check, clean and test that catches small problems before summer does. Ask about the current special.</p>
+      </article>
+      <article class="tile t-heat">
+        <h3 class="h-ic"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Heat pumps &amp; air handlers</h3>
+        <p>Service, repair and replacement for heat pump systems.</p>
+      </article>
+      <article class="tile t-duct">
+        <h3 class="h-ic"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>Ducts &amp; airflow</h3>
+        <p>Hot rooms, weak vents or dusty air, traced to the source.</p>
+      </article>
+      <article class="tile t-thermo">
+        <h3 class="h-ic"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Thermostats</h3>
+        <p>Troubleshooting and smart thermostat installs.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec answers" id="answers" aria-labelledby="ans-title">
+  <div class="wrap ans-grid">
+    <div class="ans-photo"><img src="images/family.jpg" alt="A smiling family relaxing together on their living room couch" width="1200" height="675" loading="lazy" style="object-position:50% 30%"></div>
+    <div>
+      <h2 class="h2" id="ans-title">Fair questions, straight answers.</h2>
+      <dl class="qa">
+        <div><dt><svg class="icon"><use href="#i-check"/></svg>Can you come today?</dt><dd>We&rsquo;re open 24 hours. Call, tell us what&rsquo;s happening, and we&rsquo;ll give you the earliest time we can be there. Same-day is what we aim for.</dd></div>
+        <div><dt><svg class="icon"><use href="#i-check"/></svg>What will it cost?</dt><dd>You&rsquo;ll hear the price before any work starts, so there are no surprises on the invoice.</dd></div>
+        <div><dt><svg class="icon"><use href="#i-check"/></svg>Can I trust who&rsquo;s coming?</dt><dd>We&rsquo;re rated <span data-k="rating"></span> from <span data-k="reviewCount"></span> Google reviews by Orlando neighbors. <a href="#reviews">Read what they say.</a></dd></div>
+        <div><dt><svg class="icon"><use href="#i-check"/></svg>Will you push a new system?</dt><dd>If a repair makes sense, we repair it. We only talk replacement when the numbers say so, and that estimate is free.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="rev-title">Orlando says it best.</h2>
+      <div class="score">
+        <b aria-hidden="true" data-k="rating"></b>
+        <div>
+          <div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <p><span data-k="rating"></span> out of 5 from <span data-k="reviewCount"></span> Google reviews</p>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+    <div class="rev-foot">
+      <p><strong>Real Google reviews</strong>, quoted word for word.</p>
+      <a class="btn btn-ink" data-reviews target="_blank" rel="noopener" href="#">Read all <span data-k="reviewCount"></span> reviews on Google<svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="visit-title">Right in downtown Orlando.</h2>
+      <p>Find us on Robinson Street, a few blocks from Lake Eola. Most of the time, though, we come to you.</p>
+    </div>
+    <div class="area-grid">
+      <div class="map"><iframe id="mapFrame" title="Map showing the shop in downtown Orlando" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="info">
+        <div class="always"><b>24/7</b><span data-k="hours"></span></div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="contact-list" style="margin-top:1rem">
+            <li><a data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span data-k="phone"></span></a></li>
+            <li><a data-mail href="#"><svg class="icon"><use href="#i-mail"/></svg><span data-k="email"></span></a></li>
+            <li><svg class="icon"><use href="#i-pin"/></svg><span><span data-k="address.street"></span><br><span data-k="address.city"></span>, <span data-k="address.state"></span> <span data-k="address.zip"></span></span></li>
+            <li><svg class="icon"><use href="#i-shield"/></svg><span id="licence"></span></li>
+            <li><a data-reviews target="_blank" rel="noopener" href="#"><svg class="icon"><use href="#i-ext"/></svg>Open in Google Maps</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="book" aria-labelledby="book-title">
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <h2 class="h2" id="book-title">Book a service call.</h2>
+      <p>Tell us what&rsquo;s going on and when suits you. We&rsquo;ll call back to confirm a time. If it&rsquo;s urgent, call instead, any hour.</p>
+      <a class="call" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span data-k="phone"></span></a>
+      <small>Answered 24 hours a day, 7 days a week.</small>
+    </div>
+    <div>
+      <form class="form" id="bookForm" novalidate>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required placeholder="First and last name"><span class="err" id="e-name" aria-live="polite"></span></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required placeholder="(407) 000-0000"><span class="err" id="e-phone" aria-live="polite"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-svc">What do you need?</label>
+            <select id="f-svc" name="service">
+              <option>AC repair</option>
+              <option>Free estimate on a new system</option>
+              <option>Tune-up</option>
+              <option>Heat pump or air handler</option>
+              <option>Ducts or airflow</option>
+              <option>Thermostat</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="field"><label for="f-time">Best time</label>
+            <select id="f-time" name="time">
+              <option>As soon as possible</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+              <option>Overnight</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="f-msg">What&rsquo;s happening? <span style="font-weight:400;color:var(--mute)">(optional)</span></label><textarea id="f-msg" name="message" maxlength="600" placeholder="e.g. Running all day but the house is stuck at 82°"></textarea></div>
+        <button class="btn btn-ink" type="submit" id="submitBtn"><span>Request my visit</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="note">Sample form: nothing is sent yet.</p>
+      </form>
+      <div class="form done" id="done" role="status" tabindex="-1">
+        <div class="ok"><svg class="icon" style="width:30px;height:30px"><use href="#i-check"/></svg></div>
+        <h3>Request received</h3>
+        <p>Thanks! On the live site, the team would call you back to confirm a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="#top"><span class="brand-mark"><svg class="icon"><use href="#i-snow"/></svg></span><span><span data-k="name"></span><small data-k="hoursShort"></small></span></a>
+      <p><span data-k="address.street"></span>, <span data-k="address.city"></span>, <span data-k="address.state"></span><br><a data-tel href="#"><span data-k="phone"></span></a></p>
+    </div>
+    <p class="demo-note">Demo by <a href="https://builtbykristy.com">Built by Kristy</a>. A sample design, not the official <span data-k="name"></span> website. Phone and email are placeholders; rating and reviews are from the public Google listing. Photos: Unsplash.</p>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar" aria-label="Quick contact">
+  <a class="btn btn-ink" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn-sun" href="#book"><svg class="icon"><use href="#i-cal"/></svg>Book</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+var S=window.SITE||{};
+function get(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+// Fill business details from site.config.js
+(function(){
+  document.querySelectorAll('[data-k]').forEach(function(el){var v=get(S,el.dataset.k);if(v!=null)el.textContent=v});
+  document.querySelectorAll('[data-tel]').forEach(function(a){a.href='tel:'+S.phoneHref;if(!a.getAttribute('aria-label')&&!a.textContent.trim())a.setAttribute('aria-label','Call '+S.phone)});
+  document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+S.email});
+  document.querySelectorAll('[data-reviews]').forEach(function(a){a.href=S.reviewsUrl});
+  var rc=document.querySelector('[data-rating-label]');if(rc)rc.setAttribute('aria-label','Rated '+S.rating+' out of 5 from '+S.reviewCount+' Google reviews');
+  document.getElementById('mapFrame').src=S.mapEmbed;
+  var lic=document.getElementById('licence');
+  if(S.licence){lic.textContent='Licence # '+S.licence}else{lic.innerHTML='<span class="tbc">Licence # [to confirm]</span>'}
+  document.title=S.shortName+' | AC Repair in Orlando, Open 24 Hours | Sample design';
+  // Reviews
+  var grid=document.getElementById('revGrid'),stars='<div class="stars" role="img" aria-label="5 stars">'+Array(6).join('<svg><use href="#i-star"/></svg>')+'</div>';
+  (S.reviews||[]).forEach(function(r,i){
+    var f=document.createElement('figure');f.className='rev'+(i===0?' big':'');
+    var q=document.createElement('blockquote');q.textContent='“'+r.text+'”';
+    f.innerHTML=stars;f.appendChild(q);
+    if(r.extra){var x=document.createElement('span');x.className='extra';x.textContent=r.extra;f.appendChild(x)}
+    var c=document.createElement('figcaption');c.className='who';
+    c.innerHTML='<span class="avatar"></span><span><b></b><span></span></span><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><use href="#gmark"/></svg>';
+    c.querySelector('.avatar').textContent=r.name.charAt(0);
+    c.querySelector('b').textContent=r.name;
+    c.querySelector('b+span').textContent='Google review · '+r.when;
+    f.appendChild(c);grid.appendChild(f);
+  });
+})();
+// Hero entrance
+(function(){
+  var els=document.querySelectorAll('.hero .reveal');
+  els.forEach(function(e,i){e.style.transitionDelay=(i*90)+'ms'});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(e){e.classList.add('in')})})});
+})();
+// Thermostat drop: readout counts 96 to 72, photo and background cool
+(function(){
+  var hero=document.querySelector('.hero'),t=document.getElementById('temp'),fill=document.getElementById('railFill'),knob=document.getElementById('knob'),lab=document.getElementById('tempLabel');
+  var from=96,to=72,dur=2600,warm=[255,159,67],cool=[92,198,224];
+  function paint(k){var v=from+(to-from)*k;t.textContent=Math.round(v);var pct=((v-72)/24*100).toFixed(2)+'%';knob.style.left=pct;fill.style.width=pct;fill.style.background='rgb('+warm.map(function(c,i){return Math.round(c+(cool[i]-c)*k)}).join(',')+')'}
+  function done(){paint(1);fill.style.width='0%';lab.textContent='After our visit';hero.classList.add('cooled')}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  paint(0);
+  var started=false;
+  function run(){if(started)return;started=true;setTimeout(function(){hero.classList.add('cooled');var st=performance.now();(function step(n){var x=Math.min(1,(n-st)/dur),k=1-Math.pow(1-x,3);paint(k);if(x<1)requestAnimationFrame(step);else done()})(st)},500)}
+  // Start when the readout is in view (on phones it sits below the headline)
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();run()}},{threshold:.45});io.observe(document.querySelector('.readout'))}else run();
+})();
+// Live Orlando clock
+(function(){
+  var el=document.getElementById('clock');
+  function tick(){try{el.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(new Date())}catch(e){}}
+  tick();setInterval(tick,15000);
+})();
+// Mobile menu
+(function(){
+  var b=document.getElementById('menuBtn'),m=document.getElementById('menu');
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.querySelector('use').setAttribute('href',o?'#i-x':'#i-menu')}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+})();
+// Hide broken photos gracefully (keeps the tinted placeholder)
+document.querySelectorAll('img').forEach(function(img){function hide(){img.style.visibility='hidden'}if(img.complete&&img.naturalWidth===0)hide();else img.addEventListener('error',hide)});
+// Mobile call bar after the hero
+(function(){
+  var bar=document.getElementById('callbar'),hero=document.querySelector('.hero'),book=document.getElementById('book');
+  if(!('IntersectionObserver' in window))return;
+  var heroOut=false,bookIn=false;
+  function upd(){bar.classList.toggle('show',heroOut&&!bookIn)}
+  new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;upd()}).observe(hero);
+  new IntersectionObserver(function(e){bookIn=e[0].isIntersecting;upd()},{threshold:.15}).observe(book);
+})();
+// Sample booking form (Firebase later)
+(function(){
+  var f=document.getElementById('bookForm'),done=document.getElementById('done'),btn=document.getElementById('submitBtn');
+  function check(id,msg,test){var i=document.getElementById(id),fld=i.closest('.field'),e=fld.querySelector('.err');var ok=test(i.value.trim());if(ok){fld.removeAttribute('data-invalid');i.removeAttribute('aria-invalid');e.textContent=''}else{fld.setAttribute('data-invalid','');i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id);e.textContent=msg}return ok}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(document.getElementById('f-web').value)return; // honeypot
+    var a=check('f-name','Please add your name so we know who to ask for.',function(v){return v.length>1});
+    var b=check('f-phone','Please add a phone number with at least 10 digits.',function(v){return v.replace(/\D/g,'').length>=10});
+    if(!(a&&b)){(a?document.getElementById('f-phone'):document.getElementById('f-name')).focus();return}
+    btn.disabled=true;btn.querySelector('span').textContent='Sending…';
+    setTimeout(function(){f.style.display='none';done.classList.add('show');done.focus()},700);
+  });
+})();
+</script>
+</body>
+</html>
