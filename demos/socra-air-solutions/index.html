@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Socra Air Solutions | AC Installation &amp; Repair, Orlando | Sample design</title>
+<meta name="description" content="Sample website design for Socra Air Solutions, a licensed HVAC contractor serving Orlando, FL. Prepared by Built by Kristy.">
+<meta name="theme-color" content="#173226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="site-config">
+/*
+  SITE CONFIG: every business detail for this demo lives in this one block.
+  DEMO: phone and email are placeholders. Reviews are real (Google), quoted word for word.
+  Service-area business: no street address is shown.
+*/
+window.SITE = {
+  name: "Socra Air Solutions",
+  city: "Orlando",
+  phone: "(407) 555-0142",            // placeholder for the demo
+  phoneHref: "+14075550142",
+  email: "hello@example.com",         // placeholder for the demo
+  licence: "CAC1824286",
+  hours: [
+    ["Monday to Friday", "8 AM to 8 PM"],
+    ["Saturday and Sunday", "8 AM to 6 PM"]
+  ],
+  serviceAreas: ["Orlando", "Winter Park (to confirm)", "Kissimmee (to confirm)", "Sanford (to confirm)"],
+  rating: "4.9",
+  reviewCount: 50,
+  reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Socra%20Air%20Solutions&query_place_id=ChIJr9Ed2UbQWk4R-R91EF77zjM",
+  mapEmbed: "https://maps.google.com/maps?q=Orlando%2C%20FL&z=10&output=embed",
+  // Real Google reviews, quoted exactly. First name only. "more" marks a review cut short.
+  reviews: [
+    { name: "Maria Laura", text: "We’re very happy with the AC installation in our garage. He arrived on time, worked in a very clean and organized way, and made sure everything was done correctly. The final result looks great and works perfectly. We definitely recommend his services!!" },
+    { name: "Viviana", text: "The AC technician was very professional, polite, and courteous. He provided excellent service, explained everything clearly, and took the time to answer my questions. I really appreciate his professionalism and attention to detail. Highly recommend!" },
+    { name: "Sandis", text: "Marcos saved our party!! An hour before our party, the AC temperature kept rising. I called Marcos, and …", more: true }
+  ]
+};
+</script>
+<style>
+:root{
+  --green:#173226;
+  --green-2:#21463a;
+  --green-3:#2c5a4a;
+  --gold:#e0a93b;
+  --gold-hi:#ebbb57;
+  --gold-pale:#fbf1dc;
+  --cream:#fbf8f2;
+  --white:#ffffff;
+  --ink:#173226;
+  --body:#435049;
+  --mute:#5f6b65;
+  --line:#e7e0d2;
+  --r-md:14px;--r-lg:24px;--pill:999px;
+  --shadow:0 18px 40px -22px rgba(23,50,38,.35);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Figtree",system-ui,sans-serif;
+  --wrap:min(1180px,100% - 2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--body);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+::selection{background:var(--gold);color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+.wrap{width:var(--wrap);margin-inline:auto}
+.icon{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--green);color:#fff;padding:.6rem 1rem;border-radius:var(--pill);font-weight:600;z-index:100;text-decoration:none}
+.skip:focus{top:1rem}
+.label{display:inline-flex;align-items:center;gap:.7rem;font:700 .78rem/1 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:#a87412}
+.label::before{content:"";width:28px;height:2px;background:var(--gold)}
+.center{text-align:center}
+.center .label::after{content:"";width:28px;height:2px;background:var(--gold)}
+.h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin-top:.9rem}
+.sec{padding:clamp(4.5rem,8vw,6.5rem) 0}
+.tbc{background:var(--gold-pale);border-radius:6px;padding:0 .35em;color:#7a5410}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.5rem;border-radius:var(--pill);font:700 1rem/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s var(--ease),color .25s}
+.btn-gold{background:var(--gold);color:var(--green)}
+.btn-gold:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(224,169,59,.9)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-2);transform:translateY(-2px)}
+.btn-text{background:transparent;color:var(--green);padding-inline:.4rem}
+.btn-text .circle{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.btn-text:hover{text-decoration:underline}
+.btn-line-w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-line-w:hover{background:#fff;color:var(--green)}
+.btn:active{transform:scale(.98)}
+
+/* Top */
+.sample{background:var(--gold);color:var(--green);font-size:.82rem;font-weight:500;text-align:center;padding:.45rem 1rem;line-height:1.35}
+.sample a{font-weight:700}
+.strip{background:var(--green);color:#d6e2db;font-size:.85rem}
+.strip ul{list-style:none;margin:0 auto;padding:.55rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 2rem}
+.strip li{display:flex;align-items:center;gap:.45rem}
+.strip .icon{color:var(--gold)}
+@media (max-width:700px){.strip li:nth-child(n+2){display:none}}
+.head{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--green)}
+.brand .mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:var(--gold);display:grid;place-items:center}
+.brand .mark .icon{width:24px;height:24px}
+.brand b{display:block;font:600 1.3rem/1 var(--serif);letter-spacing:-.02em}
+.brand small{display:block;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:1.9rem}
+.nav ul a{text-decoration:none;font-weight:600;color:var(--body)}
+.nav ul a:hover{color:var(--green)}
+.nav .btn{min-height:46px;padding:.55rem 1.1rem}
+@media (min-width:980px){.nav ul{display:flex}}
+@media (max-width:440px){.nav .callnum{display:none}.nav .call-btn::after{content:"Call"}.brand small{display:none}}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--cream),#fff);padding:clamp(2.5rem,6vw,4.5rem) 0 0;overflow:hidden}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1;letter-spacing:-.03em;margin-top:1rem}
+.hero h1 span{display:block;color:#b8841e}
+.hero-lede{margin-top:1.3rem;font-size:1.15rem;max-width:30rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:2rem}
+.frame{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:5/6}
+.frame .swoosh{position:absolute;inset:-4% -6% -2% 8%;width:auto;height:auto;overflow:visible}
+.frame .swoosh path{fill:none;stroke:var(--gold);stroke-width:16;stroke-linecap:round}
+.photo{position:absolute;inset:0;border-radius:260px 260px 28px 28px;overflow:hidden;background:var(--cream);box-shadow:var(--shadow);isolation:isolate}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:46% 40%;transform:scale(1.06);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.heat,.cool{position:absolute;inset:0;pointer-events:none;transition:opacity 3.2s ease}
+.heat{background:radial-gradient(120% 90% at 58% 30%,rgba(255,196,110,.5),rgba(233,150,60,.32) 55%,rgba(170,90,30,.22));mix-blend-mode:multiply}
+.cool{background:linear-gradient(180deg,rgba(214,238,226,0),rgba(23,50,38,.2));opacity:0}
+.frame.cooled .photo img{transform:scale(1)}
+.frame.cooled .heat{opacity:0}
+.frame.cooled .cool{opacity:1}
+.temp{position:absolute;left:-4%;bottom:12%;z-index:2;background:#fff;border-radius:var(--r-md);padding:.75rem 1rem;display:flex;gap:.9rem;align-items:center;box-shadow:var(--shadow)}
+.temp small{display:block;font-size:.78rem;color:var(--mute);line-height:1.2}
+.temp b{font:600 1.9rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.6ch;transition:color 1.5s}
+.frame.cooled .temp b{color:#2f8a4a}
+.temp .bar{width:90px;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:.35rem}
+.temp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#3fae5a);transition:width 3.2s ease}
+.frame.cooled .temp .bar i{width:100%}
+.rate{position:absolute;right:-3%;top:10%;z-index:2;background:var(--green);color:#fff;border-radius:var(--r-md);padding:.7rem .95rem;box-shadow:var(--shadow);text-align:left}
+.rate b{font:600 1.5rem/1 var(--serif);color:var(--gold)}
+.rate small{display:block;font-size:.76rem;color:#c9d6cf}
+.stars{display:flex;gap:2px;color:var(--gold)}
+.stars svg{width:14px;height:14px;fill:currentColor;stroke:none}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}.frame{justify-self:end}}
+@media (max-width:600px){.temp{left:0}.rate{right:0}}
+
+/* Trust strip */
+.trust{position:relative;z-index:2;margin-top:clamp(2.5rem,5vw,3.5rem)}
+.trust ul{list-style:none;margin:0;padding:.5rem;background:#fff;border-radius:var(--r-lg);box-shadow:0 24px 50px -28px rgba(23,50,38,.4);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr)}
+.trust li{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:1.2rem .75rem;font-weight:600;color:var(--ink);line-height:1.3}
+.trust li+li{border-left:1px solid var(--line)}
+.trust li:nth-child(3){border-left:0}
+.trust li:nth-child(n+3){border-top:1px solid var(--line)}
+.ico{width:52px;height:52px;border-radius:50%;background:var(--gold-pale);color:#a87412;display:grid;place-items:center;flex:none}
+.ico .icon{width:24px;height:24px}
+@media (min-width:860px){.trust ul{grid-template-columns:repeat(4,1fr)}.trust li:nth-child(3){border-left:1px solid var(--line)}.trust li:nth-child(n+3){border-top:0}}
+
+/* Split sections */
+.split{display:grid;gap:3rem;align-items:center}
+.split-photo{position:relative;padding:0 0 1.2rem 1.2rem}
+.split-photo::before{content:"";position:absolute;left:0;bottom:0;width:70%;height:70%;border-radius:var(--r-lg);background:var(--gold)}
+.split-photo img{position:relative;border-radius:120px 24px 120px 24px;width:100%;aspect-ratio:4/3.4;object-fit:cover;box-shadow:var(--shadow)}
+.split-photo.alt{padding:0 1.2rem 1.2rem 0}
+.split-photo.alt::before{left:auto;right:0}
+.split-photo.alt img{border-radius:24px 120px 24px 120px}
+.feat{position:absolute;left:-1rem;bottom:2.5rem;z-index:1;background:var(--green);color:#e3ebe5;border-radius:var(--r-md);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center;box-shadow:var(--shadow);font-weight:600;font-size:.92rem;line-height:1.5}
+.feat .ico{background:rgba(224,169,59,.18);color:var(--gold);width:44px;height:44px}
+@media (max-width:600px){.feat{left:.5rem;bottom:1.8rem}}
+.split p.intro{margin-top:1rem;font-size:1.1rem;max-width:32rem}
+.checks{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.75rem}
+.checks li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink);font-weight:500}
+.checks .tick{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--green);display:grid;place-items:center;flex:none;margin-top:.05rem}
+.checks .tick .icon{width:14px;height:14px;stroke-width:3}
+@media (min-width:640px){.checks.two{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.split{grid-template-columns:1fr 1fr;gap:5rem}.split .text-first{order:-1}}
+
+/* Process band */
+.process{background:var(--green);color:#d6e2db;border-radius:var(--r-lg);padding:clamp(2.5rem,5vw,3.75rem);display:grid;gap:2.5rem;position:relative;overflow:hidden}
+.process::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(224,169,59,.25)}
+.process h2{color:#fff}
+.process .label{color:var(--gold)}
+.process p.intro{margin-top:1rem;max-width:26rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 1rem;position:relative;z-index:1}
+.steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;position:relative}
+.step-ico{position:relative;width:76px;height:76px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center}
+.step-ico .icon{width:30px;height:30px}
+.step-ico i{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--green);font:700 .85rem/28px var(--sans);font-style:normal;text-align:center}
+.steps b{color:#fff;font-weight:700;line-height:1.3}
+.steps small{display:block;font-size:.88rem;color:#b9c9c0;max-width:14rem}
+@media (min-width:1000px){.process{grid-template-columns:.8fr 1.6fr;align-items:center}.steps{grid-template-columns:repeat(4,1fr)}.steps li:not(:last-child)::after{content:"";position:absolute;top:38px;left:calc(50% + 48px);width:calc(100% - 96px + 1rem);border-top:2px dashed rgba(224,169,59,.6)}}
+
+/* Why us: bold gold band with photo */
+.why-band{background:var(--gold);border-radius:var(--r-lg);padding:clamp(1.25rem,3vw,2rem);display:grid;gap:2rem;align-items:center}
+.why-photo{border-radius:18px;overflow:hidden;min-height:260px}
+.why-photo img{width:100%;height:100%;object-fit:cover}
+.why-band .label{color:var(--green)}
+.why-band .label::before{background:var(--green)}
+.why-band .h2{max-width:18ch}
+.why-grid{display:grid;gap:1.25rem 1.75rem;margin-top:1.75rem}
+.why-item{display:flex;gap:.9rem;align-items:flex-start;color:#2d3a33}
+.why-item .ico{background:var(--green);color:var(--gold);width:46px;height:46px}
+.why-item .ico .icon{width:20px;height:20px}
+.why-item h3{font-size:1.15rem}
+.why-item p{font-size:.94rem}
+@media (min-width:640px){.why-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.why-band{grid-template-columns:.85fr 1.15fr;gap:3rem;padding:1.5rem 3rem 1.5rem 1.5rem}.why-photo{height:100%;min-height:380px}}
+
+/* Gallery */
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem}
+.gallery{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:1fr}
+.gallery figure{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(255,255,255,.95);color:var(--ink);font-weight:600;font-size:.9rem;padding:.4rem .8rem;border-radius:var(--pill)}
+@media (min-width:700px){.gallery{grid-template-columns:repeat(3,1fr)}}
+
+/* Reviews */
+.reviews{background:var(--cream)}
+.rev-sum{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.2rem;color:var(--mute)}
+.rev-sum b{font:600 2rem/1 var(--serif);color:var(--ink)}
+.cards{display:grid;gap:1.25rem;margin-top:2.75rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:1rem;position:relative}
+.card::before{content:"\201C";position:absolute;top:.6rem;right:1.2rem;font:600 4.5rem/1 var(--serif);color:var(--gold-pale)}
+.card blockquote{margin:0;color:var(--body);flex:1}
+.card a{font-weight:700;color:var(--green)}
+.who{display:flex;align-items:center;gap:.8rem}
+.av{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font:600 1.1rem var(--serif)}
+.who b{display:block;color:var(--ink)}
+.who small{color:var(--mute)}
+.rev-foot{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+@media (min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* Areas */
+.area-grid{display:grid;gap:2.5rem}
+.towns{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.towns li{padding:.5rem 1rem;border-radius:var(--pill);border:1px solid var(--line);background:#fff;font-weight:600;color:var(--ink)}
+.towns li.main{background:var(--green);color:#fff;border-color:var(--green)}
+.hours{margin:1.6rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem}
+.hours dt{color:var(--ink);font-weight:600}
+.hours dd{margin:0}
+.map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);min-height:400px;background:var(--cream)}
+.map iframe{display:block;width:100%;height:100%;min-height:400px;border:0}
+@media (min-width:960px){.area-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:center}}
+
+/* CTA band */
+.cta{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-lg);color:#e3ebe5;padding:clamp(2.5rem,6vw,4rem)}
+.cta>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,50,38,.95) 0%,rgba(23,50,38,.82) 50%,rgba(23,50,38,.4) 100%)}
+.cta h2{color:#fff;font-size:clamp(2rem,4.4vw,3.1rem);max-width:15ch}
+.cta p{margin-top:1rem;max-width:30rem;font-size:1.1rem}
+.cta .label{color:var(--gold)}
+
+/* Book */
+.book-grid{display:grid;gap:2.5rem}
+.book-side p.intro{margin-top:1rem;font-size:1.1rem;max-width:28rem}
+.bigcall{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font:600 clamp(1.8rem,4vw,2.5rem)/1 var(--serif);color:var(--green);text-decoration:none;white-space:nowrap}
+.bigcall .icon{color:#b8841e}
+.bigcall:hover{text-decoration:underline}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(1.4rem,4vw,2.25rem);display:grid;gap:1rem}
+.row2{display:grid;gap:1rem}
+@media (min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:700;font-size:.95rem;color:var(--ink)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;min-height:52px;width:100%;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#6f7a74}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(224,169,59,.35)}
+.field[data-invalid] input{border-color:#b3261e}
+.err{font-size:.86rem;color:#b3261e}
+.hp{position:absolute;left:-9999px}
+.form .btn{width:100%}
+.note{font-size:.86rem;color:var(--mute);text-align:center}
+.done{display:none;text-align:center;padding:2rem 1rem}
+.done.show{display:block}
+.done h3{font-size:1.8rem;margin-top:.75rem}
+.done p{margin-top:.5rem}
+@media (min-width:960px){.book-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}}
+
+/* Footer */
+footer{background:var(--green);color:#b9c9c0;font-size:.94rem;padding:4rem 0 6.5rem;margin-top:clamp(4rem,8vw,6rem)}
+.foot-grid{display:grid;gap:2.25rem}
+footer .brand{color:#fff}
+footer .brand .mark{background:var(--gold);color:var(--green)}
+footer .brand small{color:#b9c9c0}
+footer h3{font:700 .8rem var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:1rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .tag{margin-top:1rem;max-width:18rem}
+footer .contact li{display:flex;gap:.6rem;align-items:center}
+footer .contact .icon{color:var(--gold)}
+.foot-bottom{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}
+.credit a{color:var(--gold);font-weight:700}
+@media (min-width:860px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1.3fr}footer{padding-bottom:3rem}}
+
+.callbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:30;display:flex;gap:.5rem;padding:.5rem;background:#fff;border:1px solid var(--line);border-radius:var(--pill);box-shadow:0 20px 40px -20px rgba(23,50,38,.5);transform:translateY(150%);transition:transform .5s var(--ease)}
+.callbar.show{transform:none}
+.callbar .btn{flex:1;min-height:48px}
+@media (min-width:960px){.callbar{display:none}}
+@media (max-width:480px){.ctas .btn-gold,.ctas .btn-green{flex:1 1 100%}}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.swoosh path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .4s}
+.frame.drawn .swoosh path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 3l-7.5 7.5M9 9l6 6M3.5 21c2-1 3-2.5 3.5-4.5L9 9l6 6-7.5 2c-2 .5-3.5 1.5-4 4z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+</defs></svg>
+
+<p class="sample">Sample design prepared for <span data-k="name"></span> by <a href="https://builtbykristy.com">Built by Kristy</a>.</p>
+<div class="strip"><ul class="wrap">
+  <li><svg class="icon"><use href="#i-shield"/></svg>Florida licence <span data-k="licence"></span></li>
+  <li><svg class="icon"><use href="#i-clock"/></svg>Mon&ndash;Fri 8&ndash;8 · Sat&ndash;Sun 8&ndash;6</li>
+  <li><svg class="icon"><use href="#i-pin"/></svg>Serving Orlando &amp; nearby</li>
+</ul></div>
+<header class="head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Socra Air Solutions, home"><span class="mark"><svg class="icon"><use href="#i-snow"/></svg></span><span><b>Socra</b><small>Air Solutions</small></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#work">Recent work</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#areas">Service area</a></li>
+    </ul></nav>
+    <a class="btn btn-gold call-btn" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span class="callnum" data-k="phone"></span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label rv">Local, Latino-owned HVAC</p>
+      <h1 id="hero-title" class="rv">Cool air, done right <span>the first time.</span></h1>
+      <p class="hero-lede rv">AC installs, repairs and replacements across Orlando, from a team that shows up on time, works clean and explains every step.</p>
+      <div class="ctas rv">
+        <a class="btn btn-gold" href="#book">Get a free estimate<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-text" data-tel href="#"><span class="circle"><svg class="icon"><use href="#i-phone"/></svg></span><span data-k="phone"></span></a>
+      </div>
+    </div>
+    <div class="frame rv" id="frame" aria-hidden="true">
+      <svg class="swoosh" viewBox="0 0 100 120" preserveAspectRatio="none"><path pathLength="1" d="M 96 60 C 96 20, 70 2, 50 2 C 38 2, 27 7, 19 15" vector-effect="non-scaling-stroke"/></svg>
+      <div class="photo"><img src="images/hero.jpg" alt="" width="1600" height="1067" fetchpriority="high"><div class="heat"></div><div class="cool"></div></div>
+      <div class="temp"><div><small>Inside right now</small><div class="bar"><i></i></div></div><b id="tempNum">84°</b></div>
+      <div class="rate"><b data-k="rating"></b><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><small><span data-k="reviewCount"></span> Google reviews</small></div>
+    </div>
+  </div>
+  <div class="wrap trust">
+    <ul>
+      <li><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span>Florida licensed</li>
+      <li><span class="ico"><svg class="icon"><use href="#i-clock"/></svg></span>Shows up on time</li>
+      <li><span class="ico"><svg class="icon"><use href="#i-broom"/></svg></span>Clean, tidy work</li>
+      <li><span class="ico"><svg class="icon"><use href="#i-tag"/></svg></span>Free replacement estimates</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-title">
+  <div class="wrap split">
+    <div class="split-photo"><img src="images/house.jpg" alt="Modern outdoor heat pump installed beside a home" width="900" height="600" loading="lazy"></div>
+    <div>
+      <p class="label">Our services</p>
+      <h2 class="h2" id="svc-title">Everything your AC needs, from one local team.</h2>
+      <p class="intro">From a quick repair to a brand-new heat pump, you&rsquo;ll hear what we found and what it costs before any work begins.</p>
+      <ul class="checks two">
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>AC installation &amp; replacement</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Heat pumps &amp; split systems</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>AC repair &amp; diagnostics</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Seasonal maintenance</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Garage &amp; add-on units</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Drain line &amp; condensate care</li>
+      </ul>
+      <div class="ctas"><a class="btn btn-green" href="#book">Ask about your system<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="proc-title">
+  <div class="wrap">
+    <div class="process">
+      <div>
+        <p class="label">How it works</p>
+        <h2 class="h2" id="proc-title">A simple process, a cooler home.</h2>
+        <p class="intro">No pressure and no surprises. Here&rsquo;s what happens after you reach out.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-ico"><svg class="icon"><use href="#i-chat"/></svg><i>1</i></span><b>Call or book</b><small>Tell us what&rsquo;s going on</small></li>
+        <li><span class="step-ico"><svg class="icon"><use href="#i-clip"/></svg><i>2</i></span><b>Visit &amp; estimate</b><small>Clear answers, price up front</small></li>
+        <li><span class="step-ico"><svg class="icon"><use href="#i-wrench"/></svg><i>3</i></span><b>Clean install or repair</b><small>Done right, to local code</small></li>
+        <li><span class="step-ico"><svg class="icon"><use href="#i-home"/></svg><i>4</i></span><b>Enjoy the cool</b><small>A comfortable home again</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="job-title">
+  <div class="wrap split">
+    <div class="text-first">
+      <p class="label">Recent job</p>
+      <h2 class="h2" id="job-title">Old Trane out, new Goodman heat pump in.</h2>
+      <p class="intro">A tired system swapped for an efficient new heat pump in Orlando, quieter and ready for years of Florida summers.</p>
+      <ul class="checks">
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>New indoor air handler and outdoor condenser</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>New concrete pad</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Updated refrigerant connections</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Condensate safety protection</li>
+        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>Installed to local building codes</li>
+      </ul>
+    </div>
+    <div class="split-photo alt"><img src="images/job.jpg" alt="Newly installed outdoor heat pump beside a brick home" width="1100" height="733" loading="lazy"><div class="feat"><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><p>Installed to code<br>Clean job site<br>Explained start to finish</p></div></div>
+  </div>
+</section>
+
+<section class="why sec" aria-labelledby="why-title">
+  <div class="wrap why-band">
+    <div class="why-photo"><img src="images/family.jpg" alt="Father and son relaxing on the sofa in a cool living room" width="1200" height="675" loading="lazy"></div>
+    <div>
+      <p class="label">Why choose us</p>
+      <h2 class="h2" id="why-title">We don&rsquo;t just fix AC. We earn your trust.</h2>
+      <div class="why-grid">
+        <div class="why-item"><span class="ico"><svg class="icon"><use href="#i-star"/></svg></span><div><h3><span data-k="rating"></span> on Google</h3><p>Rated by <span data-k="reviewCount"></span> local neighbors.</p></div></div>
+        <div class="why-item"><span class="ico"><svg class="icon"><use href="#i-heart"/></svg></span><div><h3>Local &amp; Latino-owned</h3><p>Treats your home like their own.</p></div></div>
+        <div class="why-item"><span class="ico"><svg class="icon"><use href="#i-chat"/></svg></span><div><h3>Explains everything</h3><p>Plain answers before work starts.</p></div></div>
+        <div class="why-item"><span class="ico"><svg class="icon"><use href="#i-card"/></svg></span><div><h3>Monthly financing</h3><p>Spread the cost of a new system.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="gal-head">
+      <div><p class="label">The work we do</p><h2 class="h2" id="gal-title">Comfort for Central Florida homes.</h2></div>
+      <a class="btn btn-green" href="#book">Get a free estimate<svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/job.jpg" alt="Outdoor heat pump unit installed beside a home" width="1100" height="733" loading="lazy"><figcaption>Heat pump replacement</figcaption></figure>
+      <figure><img src="images/house.jpg" alt="Modern outdoor HVAC unit on a paved side yard" width="900" height="600" loading="lazy"><figcaption>New outdoor unit</figcaption></figure>
+      <figure><img src="images/band.jpg" alt="Two-storey Florida home with palm trees" width="1100" height="733" loading="lazy"><figcaption>Whole-home cooling</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="reviews sec" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="label">What neighbors say</p>
+      <h2 class="h2" id="rev-title">Trusted across Orlando.</h2>
+      <p class="rev-sum"><b data-k="rating"></b><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span>from <span data-k="reviewCount"></span> Google reviews</span></p>
+    </div>
+    <div class="cards" id="revs"></div>
+    <div class="rev-foot">
+      <p><strong>Real Google reviews</strong>, quoted word for word.</p>
+      <a class="btn btn-green" data-reviews target="_blank" rel="noopener" href="#">Read all <span data-k="reviewCount"></span> reviews<svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="areas" aria-labelledby="area-title">
+  <div class="wrap area-grid">
+    <div>
+      <p class="label">Service area</p>
+      <h2 class="h2" id="area-title">We come to you.</h2>
+      <p style="margin-top:1rem;max-width:28rem">Based in Orlando and serving homes across the area. Not sure we cover your street? Just call.</p>
+      <ul class="towns" id="towns"></ul>
+      <dl class="hours" id="hours"></dl>
+    </div>
+    <div class="map"><iframe id="mapFrame" title="Map of the Orlando service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta">
+      <img src="images/hero.jpg" alt="" width="1600" height="1067" loading="lazy">
+      <p class="label">Free estimates · Monthly financing</p>
+      <h2 id="cta-title" style="margin-top:.9rem">Ready for a cooler, quieter home?</h2>
+      <p>Get a free replacement estimate, and ask about spreading the cost of a new system into monthly payments.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#book">Get a free estimate<svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn btn-line-w" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call us</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book" aria-labelledby="book-title">
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <p class="label">Book a visit</p>
+      <h2 class="h2" id="book-title">Let&rsquo;s get you comfortable.</h2>
+      <p class="intro">Ask for a free estimate or book a repair. We&rsquo;ll call you back to confirm a time that suits you.</p>
+      <a class="bigcall" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span data-k="phone"></span></a>
+    </div>
+    <div>
+      <form class="form" id="bookForm" novalidate>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="row2">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" placeholder="First and last name"><span class="err" id="e-name" aria-live="polite"></span></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="(407) 000-0000"><span class="err" id="e-phone" aria-live="polite"></span></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-svc">I need</label><select id="f-svc" name="service"><option>A free replacement estimate</option><option>An AC repair</option><option>A new installation</option><option>Maintenance</option><option>Something else</option></select></div>
+          <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" maxlength="60" placeholder="e.g. Orlando"></div>
+        </div>
+        <div class="field"><label for="f-msg">Anything else? <span style="font-weight:400;color:var(--mute)">(optional)</span></label><textarea id="f-msg" name="message" maxlength="600" placeholder="e.g. The upstairs never cools below 80"></textarea></div>
+        <button class="btn btn-gold" type="submit" id="submitBtn"><span>Send request</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="note">Sample form: nothing is sent yet.</p>
+      </form>
+      <div class="form done" id="done" role="status" tabindex="-1">
+        <svg class="icon" style="width:40px;height:40px;color:#3fae5a;margin:0 auto"><use href="#i-check"/></svg>
+        <h3>Request received</h3>
+        <p>On the live site, the team would call you back to confirm a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="#top"><span class="mark"><svg class="icon"><use href="#i-snow"/></svg></span><span><b>Socra</b><small>Air Solutions</small></span></a><p class="tag">Cool air, done right the first time. Local, Latino-owned HVAC in Orlando.</p></div>
+      <div><h3>Quick links</h3><ul><li><a href="#services">Services</a></li><li><a href="#process">How it works</a></li><li><a href="#work">Recent work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a visit</a></li></ul></div>
+      <div><h3>Services</h3><ul><li>Installation &amp; replacement</li><li>Heat pumps</li><li>AC repair</li><li>Maintenance</li></ul></div>
+      <div><h3>Contact</h3><ul class="contact"><li><svg class="icon"><use href="#i-phone"/></svg><a data-tel href="#"><span data-k="phone"></span></a></li><li><svg class="icon"><use href="#i-mail"/></svg><a data-mail href="#"><span data-k="email"></span></a></li><li><svg class="icon"><use href="#i-shield"/></svg>Licence # <span data-k="licence"></span></li><li><svg class="icon"><use href="#i-pin"/></svg>Serving Orlando &amp; nearby</li></ul></div>
+    </div>
+    <p class="foot-bottom credit">Demo by <a href="https://builtbykristy.com">Built by Kristy</a>. A sample design, not the official <span data-k="name"></span> website. Phone and email are placeholders; rating and reviews are from the public Google listing. Photos: Unsplash.</p>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar" aria-label="Quick contact">
+  <a class="btn btn-green" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn-gold" href="#book">Free estimate</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+var S=window.SITE;
+document.querySelectorAll('[data-k]').forEach(function(el){var v=S[el.dataset.k];if(v!=null)el.textContent=v});
+document.querySelectorAll('[data-tel]').forEach(function(a){a.href='tel:'+S.phoneHref;if(!a.textContent.trim())a.setAttribute('aria-label','Call '+S.phone)});
+document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+S.email});
+document.querySelectorAll('[data-reviews]').forEach(function(a){a.href=S.reviewsUrl});
+document.getElementById('mapFrame').src=S.mapEmbed;
+// Towns
+(function(){var u=document.getElementById('towns');S.serviceAreas.forEach(function(t,i){var li=document.createElement('li');if(i===0)li.className='main';var m=t.match(/^(.*?)\s*\((to confirm)\)$/);if(m){li.textContent=m[1]+' ';var s=document.createElement('span');s.className='tbc';s.textContent='to confirm';li.appendChild(s)}else li.textContent=t;u.appendChild(li)})})();
+// Hours
+(function(){var d=document.getElementById('hours');S.hours.forEach(function(h){var dt=document.createElement('dt');dt.textContent=h[0];var dd=document.createElement('dd');dd.textContent=h[1];d.appendChild(dt);d.appendChild(dd)})})();
+// Review cards
+(function(){var box=document.getElementById('revs');
+  S.reviews.forEach(function(rv){var f=document.createElement('figure');f.className='card';f.style.margin='0';
+    var st=document.createElement('div');st.className='stars';st.setAttribute('aria-label','5 stars');st.innerHTML=new Array(6).join('<svg><use href="#i-star"/></svg>');f.appendChild(st);
+    var q=document.createElement('blockquote');q.textContent='“'+rv.text+(rv.more?'':'”');f.appendChild(q);
+    if(rv.more){var a=document.createElement('a');a.href=S.reviewsUrl;a.target='_blank';a.rel='noopener';a.textContent='Read the rest on Google';f.appendChild(a)}
+    var c=document.createElement('figcaption');c.className='who';var av=document.createElement('span');av.className='av';av.setAttribute('aria-hidden','true');av.textContent=rv.name.charAt(0);c.appendChild(av);
+    var t=document.createElement('span');var b=document.createElement('b');b.textContent=rv.name;var sm=document.createElement('small');sm.textContent='Google review';t.appendChild(b);t.appendChild(sm);c.appendChild(t);f.appendChild(c);box.appendChild(f)})})();
+// Entrance
+(function(){var els=document.querySelectorAll('.hero .rv');els.forEach(function(e,i){e.style.transitionDelay=(i*90)+'ms'});requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(e){e.classList.add('in')})})})})();
+// Hero: gold arc draws in, then the warm room cools down
+(function(){
+  var fr=document.getElementById('frame'),num=document.getElementById('tempNum');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cool(){fr.classList.add('cooled');if(reduce){num.textContent='72°';return}var t=84,iv=setInterval(function(){t--;num.textContent=t+'°';if(t<=72)clearInterval(iv)},260)}
+  if(reduce||!('IntersectionObserver' in window)){fr.classList.add('drawn');cool();return}
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fr.classList.add('drawn');setTimeout(cool,900)}},{threshold:.35});io.observe(fr);
+})();
+// Mobile call bar after the hero, hidden at the form
+(function(){var bar=document.getElementById('callbar'),hero=document.querySelector('.hero'),book=document.getElementById('book');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){bar.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(hero);new IntersectionObserver(function(e){b=e[0].isIntersecting;u()},{threshold:.15}).observe(book)})();
+document.querySelectorAll('img').forEach(function(img){function hide(){img.style.visibility='hidden'}if(img.complete&&img.naturalWidth===0)hide();else img.addEventListener('error',hide)});
+// Sample form (Firebase later)
+(function(){
+  var f=document.getElementById('bookForm'),done=document.getElementById('done'),btn=document.getElementById('submitBtn');
+  function check(id,msg,test){var i=document.getElementById(id),fld=i.closest('.field'),e=fld.querySelector('.err');var ok=test(i.value.trim());if(ok){fld.removeAttribute('data-invalid');i.removeAttribute('aria-invalid');e.textContent=''}else{fld.setAttribute('data-invalid','');i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id);e.textContent=msg}return ok}
+  f.addEventListener('submit',function(ev){ev.preventDefault();if(document.getElementById('f-web').value)return;
+    var a=check('f-name','Please add your name so we know who to ask for.',function(v){return v.length>1});
+    var b=check('f-phone','Please add a phone number with at least 10 digits.',function(v){return v.replace(/\D/g,'').length>=10});
+    if(!(a&&b)){(a?document.getElementById('f-phone'):document.getElementById('f-name')).focus();return}
+    btn.disabled=true;btn.querySelector('span').textContent='Sending…';setTimeout(function(){f.style.display='none';done.classList.add('show');done.focus()},700)});
+})();
+</script>
+</body>
+</html>
