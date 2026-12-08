@@ -173,3 +173,8 @@ h1{font-size:clamp(40px,7.2vw,76px);line-height:1.03;letter-spacing:-.03em;margi
 @media (max-width:479px){.logo{font-size:18px;gap:8px}.logo .mark{width:30px;height:30px;font-size:14px}.site-header .nav-cta{padding:8px 12px}.menu-btn{margin-left:8px!important;width:42px;height:42px}.nav-row{gap:12px}}
 .nav a.btn,.nav a.btn:hover{color:var(--btn-ink)}
 .foot-base{opacity:.85}
+.work-body .note{margin-top:auto;font-size:14px;color:var(--muted)}
+.founding{margin:4px 0 24px;padding:18px 20px;border-radius:calc(var(--radius) - 4px);border:1px solid var(--accent);background:var(--chip)}
+.founding-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.founding-head strong{font-size:17px}.founding-head span{font-size:24px;font-weight:600;color:var(--accent-text)}
+.founding p:not(.founding-head){font-size:14px;color:var(--muted);margin-top:6px}
