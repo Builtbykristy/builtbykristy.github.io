@@ -1,0 +1,9 @@
+{
+  "name": "Built by Kristy · Desk",
+  "short_name": "Desk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141210",
+  "theme_color": "#141210"
+}
