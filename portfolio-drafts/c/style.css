@@ -1,0 +1,23 @@
+/* C · Bold studio: warm near-black, orange accent, Geist + Geist Mono */
+:root{--bg:#141210;--soft:#1A1715;--card:#1E1B18;--ink:#F3EDE6;--muted:#ADA398;--line:#2E2A26;--accent:#F26B2A;--accent-text:#FF8A4C;--btn-ink:#1A0E06;--chip:#2C211A;--ghost-line:#433D37;--focus:#FF8A4C;
+  --header-bg:rgba(20,18,16,.85);--radius:16px;--btn-radius:10px;--shadow:0 24px 50px -20px rgba(0,0,0,.7);
+  --cta-bg:#F26B2A;--cta-ink:#1A0E06;--foot-bg:#0E0C0B;--foot-ink:#BDB3A8;--font-body:"Geist",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:700}h1{font-size:clamp(44px,8vw,86px);line-height:.98;letter-spacing:-.045em}h1 em{font-style:normal;color:var(--accent)}
+.logo{font-weight:700;letter-spacing:-.02em}.logo em{font-style:normal;color:var(--accent)}
+.eyebrow,.tag,.price-group>h3,.plan-tag,.step-n,.svc .num,.hero-card dt,.hero-card dd{font-family:"Geist Mono",ui-monospace,monospace}
+.eyebrow{text-transform:none;letter-spacing:.04em}.eyebrow::before{display:none}
+@media (min-width:1024px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:end}}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.hero-card h2{font-size:18px}.hero-card>p{color:var(--muted);font-size:15px;margin:6px 0 10px}
+.hero-card dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+.hero-card dd{color:var(--accent-text)}.hero-card .text-link{margin-top:6px;font-size:15px}
+.points .wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+.pi{border-radius:8px}
+.work-card{background:var(--card)}.shot-m{border-color:#000}
+.services{background:var(--soft)}
+.plan.featured{background:#241C16}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.step-n{border-radius:10px;background:var(--accent);color:var(--btn-ink)}
+.about-photo img{filter:saturate(.85)}
+.cta h2{color:var(--cta-ink)}.cta .btn-primary{background:#141210;color:#F3EDE6}.cta-mail{color:var(--cta-ink)}
+.foot-base{border-color:rgba(255,255,255,.08)}

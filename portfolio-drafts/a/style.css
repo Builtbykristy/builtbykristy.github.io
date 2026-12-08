@@ -1,0 +1,19 @@
+/* A · Warm editorial: cream, ink, one rust accent, Fraunces display */
+:root{--bg:#F7F1E8;--soft:#EFE6D8;--card:#FFFCF7;--ink:#2A211C;--muted:#6B5E54;--line:#E3D7C6;--accent:#B4532A;--accent-text:#A04722;--btn-ink:#FFF8F0;--chip:#F3E1D3;--ghost-line:#C9B9A4;--focus:#B4532A;
+  --header-bg:rgba(247,241,232,.88);--radius:18px;--btn-radius:999px;--shadow:0 24px 50px -24px rgba(70,40,20,.35);
+  --cta-bg:#2A211C;--cta-ink:#F7F1E8;--foot-bg:#211A16;--foot-ink:#E9DFD2;--font-body:"Geist",system-ui,sans-serif}
+h1,h2,h3,h4,.logo,.price-meta strong,.plan-price strong,.step-n{font-family:"Fraunces",Georgia,serif;font-weight:500}
+h1{letter-spacing:-.025em}h1 em,.logo em{color:var(--accent);font-style:italic}.logo{font-weight:600;font-size:22px}.logo em{font-style:normal}
+.nav-cta.btn-primary,.nav-cta-m{background:var(--ink);color:var(--bg)}
+.hero-stack{position:relative;height:clamp(320px,52vw,540px)}
+.frame{position:absolute;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -22px rgba(60,35,20,.4)}
+.frame i{display:block;height:22px;background:#EFE6DA;background-image:radial-gradient(circle at 12px 11px,#D3C3AF 3.5px,transparent 4px),radial-gradient(circle at 26px 11px,#D3C3AF 3.5px,transparent 4px),radial-gradient(circle at 40px 11px,#D3C3AF 3.5px,transparent 4px)}
+.f1{width:78%;right:0;top:0;transform:rotate(1.5deg)}.f2{width:62%;left:0;top:28%;transform:rotate(-3deg)}.f3{width:50%;right:5%;top:56%}
+.stack-note{position:absolute;left:6%;bottom:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px}
+.points{padding:8px 0 0}.points .wrap{border-top:1px solid var(--line);padding-top:28px}
+.services{background:var(--soft)}.svc{background:var(--card)}
+.process{background:var(--soft)}
+.steps li{border-top:2px solid var(--ink);padding-top:20px}
+.step-n{background:none;width:auto;height:auto;display:block;font-size:44px;color:var(--accent);text-align:left;line-height:1}
+.cta .btn-primary{background:var(--accent)}
+.cta-mail{color:var(--cta-ink)}

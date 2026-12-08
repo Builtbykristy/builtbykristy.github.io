@@ -1,0 +1,277 @@
+// Builds the three portfolio drafts (a, b, c) from one content source.
+// Run: node portfolio-drafts/build.js   → writes portfolio-drafts/{a,b,c}/index.html
+// Every business detail lives in SITE below, so a swap takes one edit.
+const fs = require('fs');
+const path = require('path');
+
+const SITE = {
+  name: 'Built by Kristy',
+  owner: 'Kristy',
+  email: 'hello@builtbykristy.com',          // TO CONFIRM with Kring
+  bookingUrl: 'mailto:hello@builtbykristy.com?subject=Free%20website%20call', // swap for Calendly / Cal.com link
+  url: 'https://builtbykristy.com',
+  year: 2026,
+};
+
+const WORK = [
+  { key: 'socra', name: 'Socra Air Solutions', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/socra-air-solutions-demo/',
+    blurb: 'Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.' },
+  { key: 'quickair', name: 'Quick Air USA', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/quick-air-usa-demo/',
+    blurb: 'Night-time hero for a 24-hour AC company, built around one job: get the 2 AM caller to tap the phone number.' },
+  { key: 'baker', name: 'Baker Air Conditioning', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/baker-air-conditioning-demo/',
+    blurb: 'Clean, bright layout with a 5-star rating up top and a booking form that saves every request.' },
+  { key: 'culture', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
+    blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
+];
+
+const FUNNELS = [
+  { name: '1-page funnel', price: '$650', time: 'About 7 days',
+    desc: 'One focused page that sells one offer, like same-day AC repair. Booking form and tap-to-call button built in.' },
+];
+const WEBSITES = [
+  { name: '1-page website, standalone', price: '$650', time: 'About 7 days',
+    desc: 'A simple one-page site, handed over to your own accounts with a how-to guide and 30 days of bug fixes. No monthly fee.' },
+  { name: 'Multi-page website', price: '$1,500', time: '2–3 weeks',
+    desc: 'Up to 5 pages: home, services, about, reviews and contact, plus privacy, terms and a 404 page.' },
+  { name: 'Fully custom website', price: '$2,500', time: '4–6 weeks',
+    desc: '6–12 pages with a page for each service and city, a design made from scratch, and extras like quote calculators.' },
+];
+const INCLUDED = [
+  'Mobile-first design', 'Booking form saved to a private database', 'SSL, the padlock in the browser',
+  'Spam protection', 'Basic SEO setup', '2 rounds of changes',
+];
+const PLANS = [
+  { name: 'Basic', price: '$49', per: '/month', tag: 'Keep it running', who: 'For owners who just want the site to work.',
+    items: ['Hosting and SSL', 'Security checks and backups', 'Uptime alerts', '30 min of edits a month'] },
+  { name: 'Growth', price: '$99', per: '/month', tag: 'Keep it improving', who: 'For businesses running ads or seasonal offers.', featured: true,
+    items: ['Everything in Basic', '1 hour of edits a month', 'Monthly report: visits and booking requests'] },
+  { name: 'Priority', price: '$179', per: '/month', tag: 'Your web person', who: 'For busy businesses that change often.',
+    items: ['Everything in Growth', '2 hours of edits a month', 'Replies within 24 hours', 'A new section or page every 3 months'] },
+];
+const STANDALONE = { name: 'No monthly plan? Go standalone', price: 'Free', per: 'handover with any build',
+  desc: 'I move your site into your own accounts, connect your domain and give you a how-to guide, with 30 days of bug fixes. Edits after that are $50 an hour.' };
+const ADDONS = [
+  ['Extra page', '$150', 'One more page, like a new service or city.'],
+  ['Copywriting', '$250', 'I write all the words, so you don’t have to.'],
+  ['Logo', '$250', 'A simple, clean logo if you don’t have one.'],
+  ['Google Business Profile', '$150', 'Set up or tidy your Google Maps listing so locals find you.'],
+  ['Calendar booking', '$200', 'Customers pick an exact time slot instead of sending a request.'],
+  ['Blog setup', '$300', 'A place for tips and news that helps Google find you.'],
+  ['Spanish version', 'from $400', 'The whole site in Spanish too.'],
+  ['Rush delivery', '+30%', 'Done in about half the usual time.'],
+];
+const STEPS = [
+  ['Free call', 'A 20-minute chat about your business, your customers and what the site needs to do.'],
+  ['Plan and design', 'I map the pages and show you the design before any code is written.'],
+  ['Build and test', 'I build it, connect the booking form and test it on phones, tablets and desktops.'],
+  ['Launch and care', 'Your site goes live on your domain. Pick a care plan, or take it standalone.'],
+];
+const FAQ = [
+  ['Do I own my website?', 'Yes. The domain is in your name and the site and booking data are yours. If you ever leave, I hand everything over.'],
+  ['What do I need to give you?', 'Your logo if you have one, your services, hours, service area and a few photos. If you don’t have photos, I use quality stock images.'],
+  ['Is hosting extra?', 'Hosting is included in every care plan. With the standalone option, I set you up on free hosting in your own account.'],
+  ['How do I see booking requests?', 'Every request from the booking form is saved securely, and you can see them from a private, logged-in page.'],
+];
+const POINTS = [
+  ['Mobile first', 'Built for customers calling from their phone'],
+  ['Booking built in', 'Every request saved, nothing lost'],
+  ['Secure by default', 'SSL, spam protection, locked database'],
+  ['Clear pricing', 'Fixed quotes, funnels from $650'],
+];
+
+// ---------- helpers ----------
+const ico = {
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+};
+const img = (k, v, alt, extra = '') => `<img src="../shared/work/${k}-${v}.jpg" alt="${alt}" loading="lazy" ${extra}>`;
+const list = (a, cls = 'checks') => `<ul class="${cls}">${a.map(t => `<li>${ico.check}<span>${t}</span></li>`).join('')}</ul>`;
+const priceRow = r => `<div class="price-row"><div><h4>${r.name}</h4><p>${r.desc}</p></div><div class="price-meta"><strong>${r.price}</strong><span>${r.time}</span></div></div>`;
+
+// ---------- variant settings ----------
+const V = {
+  a: { title: 'Warm editorial', fonts: 'family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Geist:wght@400;500;600',
+       logo: `<span>Built by <em>Kristy</em></span>`,
+       eyebrow: 'Websites for local service businesses',
+       h1: 'Websites that make the phone <em>ring.</em>',
+       lead: 'I design and build mobile-first websites and funnels for HVAC, home service and local businesses, so customers can find you, trust you and book you.',
+       heroVisual: () => `<div class="hero-stack" aria-hidden="true">
+          <figure class="frame f1"><i></i>${img('socra','d','')}</figure>
+          <figure class="frame f2"><i></i>${img('culture','d','')}</figure>
+          <figure class="frame f3"><i></i>${img('baker','d','')}</figure>
+          <p class="stack-note">4 live sites, built this season</p></div>` },
+  b: { title: 'Trusted local pro', fonts: 'family=Geist:wght@400;500;600;700',
+       logo: `<b class="mark">K</b><span>Built by Kristy</span>`,
+       eyebrow: 'Web design for local pros',
+       h1: 'Your trade is solid. Your website should <em>be too.</em>',
+       lead: 'Mobile-first websites and booking funnels for HVAC, plumbing and home service businesses. Built to earn trust in seconds and turn visits into booked jobs.',
+       heroVisual: () => `<div class="hero-arch" aria-hidden="true"><span class="swoosh"></span>
+          <div class="arch">${img('quickair','m','')}</div>
+          <div class="phone">${img('socra','m','')}</div></div>` },
+  c: { title: 'Bold studio', fonts: 'family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500',
+       logo: `<span>builtby<em>kristy</em></span>`,
+       eyebrow: '// Websites + funnels for local business',
+       h1: 'Built to book. <em>Built by Kristy.</em>',
+       lead: 'Fast, mobile-first websites and one-page funnels for US service businesses. Every site ships with a working booking form, SSL and a locked-down database.',
+       heroVisual: () => `<aside class="hero-card"><h2>What every build includes</h2><p>Mobile-first design, booking form, security and basic SEO. No templates.</p>
+          <dl>${FUNNELS.concat(WEBSITES.slice(1)).map(r => `<div><dt>${r.name}</dt><dd>${r.price}</dd></div>`).join('')}</dl>
+          <a class="text-link" href="#pricing">Full pricing ${ico.arrow}</a></aside>` },
+};
+
+function page(v) {
+  const s = V[v];
+  const nav = [['#work','Work'],['#services','Services'],['#pricing','Pricing'],['#process','Process'],['#about','About']];
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- draft: remove when it replaces the homepage -->
+<title>${SITE.name} · Websites and funnels for local service businesses</title>
+<meta name="description" content="Mobile-first websites and one-page funnels for US local service businesses. Booking forms, security and care plans included. Funnels from $650.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?${s.fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="v-${v}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top">${s.logo}</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      ${nav.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}
+      <a class="btn btn-primary nav-cta-m" href="${SITE.bookingUrl}">Book a free call</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="${SITE.bookingUrl}">Book a call</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">${ico.menu}</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">${s.eyebrow}</p>
+      <h1>${s.h1}</h1>
+      <p class="lead">${s.lead}</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="#work">See my work</a>
+        <a class="btn btn-ghost btn-lg" href="#pricing">View pricing</a>
+      </div>
+    </div>
+    ${s.heroVisual()}
+  </div>
+</section>
+
+<section class="points" aria-label="What you get">
+  <div class="wrap"><ul class="points-list">
+    ${POINTS.map(([t,d]) => `<li><span class="pi">${ico.check}</span><div><strong>${t}</strong><span>${d}</span></div></li>`).join('')}
+  </ul></div>
+</section>
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Recent work</p><h2>Sites built for real local businesses.</h2>
+    <p class="sub">Sample designs I made for Orlando HVAC companies, and a live ordering site for a small food business. Click any one to open it.</p></div>
+    <div class="work-grid">
+      ${WORK.map((w,i) => `<a class="work-card w${i+1}" href="${w.url}" target="_blank" rel="noopener">
+        <div class="shot">${img(w.key,'d',`${w.name} website, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
+        <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
+        <span class="text-link">Open site ${ico.arrow}</span></div></a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Services</p><h2>Two ways to get more calls.</h2></div>
+    <div class="svc-grid">
+      <article class="svc"><span class="num">01</span><h3>One-page funnels</h3>
+        <p>A single page built around one offer, like same-day repair or a free estimate. Perfect for ads, Google and seasonal promos.</p>
+        ${list(['One clear offer and call to action','Booking form and tap-to-call','Ready in about 7 days'])}</article>
+      <article class="svc"><span class="num">02</span><h3>Websites</h3>
+        <p>A full site that explains what you do, where you work and why people trust you, with a page for every service.</p>
+        ${list(['Service, about, reviews and contact pages','Service-area or city pages','Built for Google and for phones'])}</article>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Pricing</p><h2>Clear prices, no surprises.</h2>
+    <p class="sub">One-time build price, 50% to start and 50% at launch. Then pick a care plan, or take the site standalone at no extra cost.</p></div>
+    <div class="price-groups">
+      <div class="price-group"><h3>Funnels</h3>${FUNNELS.map(priceRow).join('')}</div>
+      <div class="price-group"><h3>Websites</h3>${WEBSITES.map(priceRow).join('')}</div>
+    </div>
+    <div class="included"><h3>Every build includes</h3>${list(INCLUDED)}
+      <p class="fine">You own your domain. It costs about $15–20 a year, paid at cost.</p></div>
+
+    <h3 class="sub-head">Care plans</h3>
+    <div class="plans">
+      ${PLANS.map(p => `<article class="plan${p.featured ? ' featured' : ''}">${p.featured ? '<span class="badge">Most popular</span>' : ''}
+        <p class="plan-tag">${p.tag}</p><h4>${p.name}</h4><p class="plan-price"><strong>${p.price}</strong>${p.per}</p>
+        <p class="who">${p.who}</p>${list(p.items)}</article>`).join('')}
+    </div>
+    <div class="standalone"><div><h4>${STANDALONE.name}</h4><p>${STANDALONE.desc}</p></div><p class="plan-price"><strong>${STANDALONE.price}</strong> ${STANDALONE.per}</p></div>
+
+    <h3 class="sub-head">Add-ons</h3>
+    <dl class="addons">${ADDONS.map(([n,p,d]) => `<div><dt>${n} <span>${p}</span></dt><dd>${d}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Process</p><h2>From first call to live site in four steps.</h2></div>
+    <ol class="steps">${STEPS.map(([t,d],i) => `<li><span class="step-n">${i+1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo"><img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900&q=75&auto=format&fit=crop" alt="Laptop on a tidy desk with a notebook" loading="lazy"><figcaption>Swap in your own photo</figcaption></figure>
+    <div class="about-copy"><p class="eyebrow">About</p><h2>Hi, I’m ${SITE.owner}.</h2>
+      <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
+      <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
+      ${list(['Mobile-first, every time','Security set up properly, not as an afterthought','Plain-English updates, no tech jargon'])}
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap faq-grid">
+    <div class="section-head"><p class="eyebrow">Questions</p><h2>Good to know.</h2></div>
+    <div class="faq-list">${FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap cta-inner">
+    <div><h2>Ready for a website that books jobs?</h2><p>Tell me about your business. I reply within one business day with ideas and a fixed quote.</p></div>
+    <div class="cta-actions"><a class="btn btn-primary btn-lg" href="${SITE.bookingUrl}">Book a free call</a>
+      <a class="cta-mail" href="mailto:${SITE.email}">${ico.mail}${SITE.email}</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="logo" href="#top">${s.logo}</a><p>Websites and funnels for local service businesses.</p></div>
+    <nav aria-label="Footer">${nav.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+    <div><a href="mailto:${SITE.email}">${SITE.email}</a></div>
+  </div>
+  <div class="wrap foot-base"><span>© ${SITE.year} ${SITE.name}</span><span>Draft ${v.toUpperCase()}: ${s.title}</span></div>
+</footer>
+<script src="../shared/menu.js" defer></script>
+</body>
+</html>`;
+}
+
+for (const v of Object.keys(V)) {
+  fs.mkdirSync(path.join(__dirname, v), { recursive: true });
+  fs.writeFileSync(path.join(__dirname, v, 'index.html'), page(v));
+}
+console.log('built a, b, c');
