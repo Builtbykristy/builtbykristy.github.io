@@ -13,13 +13,15 @@ const SITE = {
   year: 2026,
 };
 
+// HVAC pieces are concepts with made-up names: Kring hasn't contacted those businesses yet,
+// so no real names, screenshots of real names, or links to the pitch demos.
 const WORK = [
-  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Socra Air Solutions', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/socra-air-solutions-demo/',
+  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Family HVAC contractor', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
     blurb: 'Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.' },
-  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: 'Quick Air USA', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/quick-air-usa-demo/',
-    blurb: 'Night-time hero for a 24-hour AC company, built around one job: get the 2 AM caller to tap the phone number.' },
-  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Baker Air Conditioning', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/baker-air-conditioning-demo/',
-    blurb: 'Clean, bright layout with a 5-star rating up top and a booking form that saves every request.' },
+  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: '24-hour AC repair', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
+    blurb: 'Night-time hero for a round-the-clock AC company, built around one job: get the 2 AM caller to tap the phone number.' },
+  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Downtown AC service', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
+    blurb: 'Clean, bright layout with the rating up top and a booking form that saves every request.' },
   { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
@@ -28,6 +30,8 @@ const FUNNELS = [
   { name: '1-page funnel', price: '$650', time: 'About 7 days',
     desc: 'One focused page that sells one offer, like same-day AC repair. Booking form and tap-to-call button built in.' },
 ];
+const FOUNDING = { price: '$350', spots: 3,
+  text: 'For my first 3 clients: your 1-page funnel for $350 instead of $650, in exchange for an honest Google review and permission to share your site as a case study. Add-ons are priced separately.' };
 const WEBSITES = [
   { name: '1-page website, standalone', price: '$650', time: 'About 7 days',
     desc: 'A simple one-page site, handed over to your own accounts with a how-to guide and 30 days of bug fixes. No monthly fee.' },
@@ -181,13 +185,14 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <section class="section work" id="work">
   <div class="wrap">
-    <div class="section-head">${eb('Recent work')}<h2>Sites built for real local businesses.</h2>
-    <p class="sub">Sample designs I made for Orlando HVAC companies, and a live ordering site for a small food business. Click any one to open it.</p></div>
+    <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
+    <p class="sub">Concept sites for Orlando HVAC companies, plus a live ordering site for a small food business. I’ll walk you through the concepts on our call.</p></div>
     <div class="work-grid">
-      ${WORK.map((w,i) => `<a class="work-card w${i+1}" data-ping="${w.ping}" href="${w.url}" target="_blank" rel="noopener">
-        <div class="shot">${img(w.key,'d',`${w.name} website, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
+      ${WORK.map((w,i) => { const tag = w.url ? 'a' : 'article'; const attrs = w.url ? ` href="${w.url}" target="_blank" rel="noopener"` : '';
+        return `<${tag} class="work-card w${i+1}${w.url ? '' : ' is-concept'}" data-ping="${w.ping}"${attrs}>
+        <div class="shot">${img(w.key,'d',`${w.name} website concept, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
         <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
-        <span class="text-link">Open site ${ico.arrow}</span></div></a>`).join('')}
+        ${w.url ? `<span class="text-link">Open site ${ico.arrow}</span>` : `<span class="note">Full walkthrough on our call</span>`}</div></${tag}>`; }).join('')}
     </div>
   </div>
 </section>
@@ -211,7 +216,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     <div class="section-head">${eb('Pricing')}<h2>Clear prices, no surprises.</h2>
     <p class="sub">One-time build price, 50% to start and 50% at launch. Then pick a care plan, or take the site standalone at no extra cost.</p></div>
     <div class="price-groups">
-      <div class="price-group"><h3>Funnels</h3>${FUNNELS.map(priceRow).join('')}</div>
+      <div class="price-group"><h3>Funnels</h3>${FUNNELS.map(priceRow).join('')}<div class="founding"><p class="founding-head"><strong>Founding client offer</strong><span>${FOUNDING.price}</span></p><p>${FOUNDING.text}</p></div></div>
       <div class="price-group"><h3>Websites</h3>${WEBSITES.map(priceRow).join('')}</div>
     </div>
     <div class="included"><h3>Every build includes</h3>${list(INCLUDED)}
