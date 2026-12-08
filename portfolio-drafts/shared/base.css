@@ -171,3 +171,5 @@ h1{font-size:clamp(40px,7.2vw,76px);line-height:1.03;letter-spacing:-.03em;margi
 .site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);opacity:.6;font-size:13px}
 @media (max-width:479px){.logo{font-size:18px;gap:8px}.logo .mark{width:30px;height:30px;font-size:14px}.site-header .nav-cta{padding:8px 12px}.menu-btn{margin-left:8px!important;width:42px;height:42px}.nav-row{gap:12px}}
+.nav a.btn,.nav a.btn:hover{color:var(--btn-ink)}
+.foot-base{opacity:.85}

@@ -14,13 +14,13 @@ const SITE = {
 };
 
 const WORK = [
-  { key: 'socra', name: 'Socra Air Solutions', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/socra-air-solutions-demo/',
+  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Socra Air Solutions', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/socra-air-solutions-demo/',
     blurb: 'Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.' },
-  { key: 'quickair', name: 'Quick Air USA', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/quick-air-usa-demo/',
+  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: 'Quick Air USA', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/quick-air-usa-demo/',
     blurb: 'Night-time hero for a 24-hour AC company, built around one job: get the 2 AM caller to tap the phone number.' },
-  { key: 'baker', name: 'Baker Air Conditioning', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/baker-air-conditioning-demo/',
+  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Baker Air Conditioning', kind: 'HVAC · Orlando, FL', label: 'Sample design', url: 'https://builtbykristy.com/demos/baker-air-conditioning-demo/',
     blurb: 'Clean, bright layout with a 5-star rating up top and a booking form that saves every request.' },
-  { key: 'culture', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
+  { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
 
@@ -111,17 +111,22 @@ const V = {
           <div class="arch">${img('quickair','m','')}</div>
           <div class="phone">${img('socra','m','')}</div></div>` },
   c: { title: 'Bold studio', fonts: 'family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500',
-       logo: `<span>builtby<em>kristy</em></span>`,
+       logo: `<span>builtby<em>kristy</em></span>`, h1lines: true,
        eyebrow: '// Websites + funnels for local business',
        h1: 'Built to book. <em>Built by Kristy.</em>',
        lead: 'Fast, mobile-first websites and one-page funnels for US service businesses. Every site ships with a working booking form, SSL and a locked-down database.',
-       heroVisual: () => `<aside class="hero-card"><h2>What every build includes</h2><p>Mobile-first design, booking form, security and basic SEO. No templates.</p>
-          <dl>${FUNNELS.concat(WEBSITES.slice(1)).map(r => `<div><dt>${r.name}</dt><dd>${r.price}</dd></div>`).join('')}</dl>
-          <a class="text-link" href="#pricing">Full pricing ${ico.arrow}</a></aside>` },
+       heroVisual: () => `<div class="stage" aria-hidden="true">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
+            <div class="view">${WORK.map((w,i) => `<img src="../shared/work/${w.key}-d.jpg" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div>
+          <div class="phone-c"><div class="screen">${WORK.map((w,i) => `<img src="../shared/work/${w.key}-m.jpg" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div>
+          <div class="ping"><span class="ping-dot"></span><div><b>New booking request</b><small class="ping-text">${WORK[0].ping}</small></div><time>now</time></div>
+          <p class="stage-cap">Now showing <b class="cap-name">${WORK[0].name}</b></p>
+        </div>` },
 };
 
 function page(v) {
   const s = V[v];
+  const eb = t => v === 'c' ? '' : `<p class="eyebrow">${t}</p>`;
   const nav = [['#work','Work'],['#services','Services'],['#pricing','Pricing'],['#process','Process'],['#about','About']];
   return `<!DOCTYPE html>
 <html lang="en">
@@ -135,6 +140,7 @@ function page(v) {
 <link href="https://fonts.googleapis.com/css2?${s.fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
+${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>" : ''}
 </head>
 <body class="v-${v}">
 <a class="skip" href="#main">Skip to content</a>
@@ -154,13 +160,14 @@ function page(v) {
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">${s.eyebrow}</p>
-      <h1>${s.h1}</h1>
+      ${eb(s.eyebrow)}
+      <h1>${v==='c' ? '<span class="ln"><span>Built to book.</span></span> <span class="ln"><em>Built by Kristy.</em></span>' : s.h1}</h1>
       <p class="lead">${s.lead}</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" href="#work">See my work</a>
         <a class="btn btn-ghost btn-lg" href="#pricing">View pricing</a>
       </div>
+      ${v==='c' ? `<dl class="from">${FUNNELS.concat(WEBSITES.slice(1)).map(r => `<div><dt>${r.name.replace(' website','')}</dt><dd>${r.price}</dd></div>`).join('')}</dl>` : ''}
     </div>
     ${s.heroVisual()}
   </div>
@@ -174,10 +181,10 @@ function page(v) {
 
 <section class="section work" id="work">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Recent work</p><h2>Sites built for real local businesses.</h2>
+    <div class="section-head">${eb('Recent work')}<h2>Sites built for real local businesses.</h2>
     <p class="sub">Sample designs I made for Orlando HVAC companies, and a live ordering site for a small food business. Click any one to open it.</p></div>
     <div class="work-grid">
-      ${WORK.map((w,i) => `<a class="work-card w${i+1}" href="${w.url}" target="_blank" rel="noopener">
+      ${WORK.map((w,i) => `<a class="work-card w${i+1}" data-ping="${w.ping}" href="${w.url}" target="_blank" rel="noopener">
         <div class="shot">${img(w.key,'d',`${w.name} website, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
         <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
         <span class="text-link">Open site ${ico.arrow}</span></div></a>`).join('')}
@@ -187,12 +194,12 @@ function page(v) {
 
 <section class="section services" id="services">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Services</p><h2>Two ways to get more calls.</h2></div>
+    <div class="section-head">${eb('Services')}<h2>Two ways to get more calls.</h2></div>
     <div class="svc-grid">
-      <article class="svc"><span class="num">01</span><h3>One-page funnels</h3>
+      <article class="svc">${v==='c'?'':'<span class="num">01</span>'}<h3>One-page funnels</h3>
         <p>A single page built around one offer, like same-day repair or a free estimate. Perfect for ads, Google and seasonal promos.</p>
         ${list(['One clear offer and call to action','Booking form and tap-to-call','Ready in about 7 days'])}</article>
-      <article class="svc"><span class="num">02</span><h3>Websites</h3>
+      <article class="svc">${v==='c'?'':'<span class="num">02</span>'}<h3>Websites</h3>
         <p>A full site that explains what you do, where you work and why people trust you, with a page for every service.</p>
         ${list(['Service, about, reviews and contact pages','Service-area or city pages','Built for Google and for phones'])}</article>
     </div>
@@ -201,7 +208,7 @@ function page(v) {
 
 <section class="section pricing" id="pricing">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Pricing</p><h2>Clear prices, no surprises.</h2>
+    <div class="section-head">${eb('Pricing')}<h2>Clear prices, no surprises.</h2>
     <p class="sub">One-time build price, 50% to start and 50% at launch. Then pick a care plan, or take the site standalone at no extra cost.</p></div>
     <div class="price-groups">
       <div class="price-group"><h3>Funnels</h3>${FUNNELS.map(priceRow).join('')}</div>
@@ -225,7 +232,7 @@ function page(v) {
 
 <section class="section process" id="process">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Process</p><h2>From first call to live site in four steps.</h2></div>
+    <div class="section-head">${eb('Process')}<h2>From first call to live site in four steps.</h2></div>
     <ol class="steps">${STEPS.map(([t,d],i) => `<li><span class="step-n">${i+1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
   </div>
 </section>
@@ -233,7 +240,7 @@ function page(v) {
 <section class="section about" id="about">
   <div class="wrap about-grid">
     <figure class="about-photo"><img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900&q=75&auto=format&fit=crop" alt="Laptop on a tidy desk with a notebook" loading="lazy"><figcaption>Swap in your own photo</figcaption></figure>
-    <div class="about-copy"><p class="eyebrow">About</p><h2>Hi, I’m ${SITE.owner}.</h2>
+    <div class="about-copy">${eb('About')}<h2>Hi, I’m ${SITE.owner}.</h2>
       <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
       <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
       ${list(['Mobile-first, every time','Security set up properly, not as an afterthought','Plain-English updates, no tech jargon'])}
@@ -243,7 +250,7 @@ function page(v) {
 
 <section class="section faq">
   <div class="wrap faq-grid">
-    <div class="section-head"><p class="eyebrow">Questions</p><h2>Good to know.</h2></div>
+    <div class="section-head">${eb('Questions')}<h2>Good to know.</h2></div>
     <div class="faq-list">${FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </div>
 </section>
@@ -265,7 +272,7 @@ function page(v) {
   </div>
   <div class="wrap foot-base"><span>© ${SITE.year} ${SITE.name}</span><span>Draft ${v.toUpperCase()}: ${s.title}</span></div>
 </footer>
-<script src="../shared/menu.js" defer></script>
+<script src="../shared/menu.js" defer></script>${v==='c' ? '<script src="motion.js" defer></script>' : ''}
 </body>
 </html>`;
 }
