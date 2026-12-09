@@ -18,7 +18,7 @@
 */
 window.SITE = {
   name: "Palmline Air",
-  shortName: "Palmline Air",
+  shortName: "Palmline",
   tagline: "Air conditioning, Orlando",
   city: "Orlando",
 
@@ -675,7 +675,7 @@ function get(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
   document.getElementById('mapFrame').src=S.mapEmbed;
   var lic=document.getElementById('licence');
   if(S.licence){lic.textContent='Licence # '+S.licence}else{lic.innerHTML='<span class="tbc">Licence # [to confirm]</span>'}
-  document.title='Demo: '+S.shortName+' | AC Repair in Orlando, Open 24 Hours';
+  document.title='Concept: '+S.shortName+' | AC Repair in Orlando, Open 24 Hours';
   // Reviews
   var grid=document.getElementById('revGrid'),stars='<div class="stars" role="img" aria-label="5 stars">'+Array(6).join('<svg><use href="#i-star"/></svg>')+'</div>';
   (S.reviews||[]).forEach(function(r,i){
