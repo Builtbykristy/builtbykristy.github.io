@@ -196,14 +196,18 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="section work" id="work">
   <div class="wrap">
     <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
-    <p class="sub">Concept sites for Orlando HVAC and plumbing companies, plus a live ordering site for a small food business. Click any one to open it.</p></div>
-    <div class="filters" role="group" aria-label="Show work by category" hidden>${['All', ...new Set(WORK.map(w => w.cat))].map((c, n) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${n === 0}">${c} <span>${c === 'All' ? WORK.length : WORK.filter(w => w.cat === c).length}</span></button>`).join('')}</div>
-    <div class="work-grid">
-      ${WORK.map((w,i) => { const tag = w.url ? 'a' : 'article'; const attrs = w.url ? ` href="${w.url}" target="_blank" rel="noopener"` : '';
-        return `<${tag} class="work-card w${i+1}${w.url ? '' : ' is-concept'}" data-ping="${w.ping}" data-cat="${w.cat}"${attrs}>
-        <div class="shot">${img(w.key,'d',`${w.name} website concept, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
-        <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
-        ${w.url ? `<span class="text-link">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</span>` : `<span class="note">Full walkthrough on our call</span>`}</div></${tag}>`; }).join('')}
+    <p class="sub">Concept sites for Orlando HVAC and plumbing companies, plus a live ordering site for a small food business. Tap through each stack, then open any site.</p></div>
+    <div class="decks">
+      ${[...new Set(WORK.map(w => w.cat))].map(cat => { const items = WORK.filter(w => w.cat === cat), n = items.length;
+        return `<section class="deck" data-count="${n}" aria-label="${cat} work">
+        <header class="deck-head"><h3>${cat}</h3><span class="count">${n} ${n === 1 ? 'site' : 'sites'}</span></header>
+        <div class="deck-stack">${items.map((w, i) => `<a class="sheet" data-pos="${i}" href="${w.url}" target="_blank" rel="noopener"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
+          ${img(w.key, 'd', i ? '' : `${w.name} website, desktop view`)}<span class="sheet-m">${img(w.key, 'm', '')}</span></a>`).join('')}</div>
+        ${items.map((w, i) => `<div class="deck-item" data-i="${i}" data-name="${w.name}" data-ping="${w.ping}">
+          <span class="tag">${w.label}</span><h4>${w.name}</h4><p class="kind">${w.kind}</p><p class="blurb">${w.blurb}</p>
+          <a class="text-link" href="${w.url}" target="_blank" rel="noopener">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</a></div>`).join('')}
+        ${n > 1 ? `<div class="deck-nav" hidden><button type="button" class="deck-btn" data-dir="-1" aria-label="Previous ${cat} site">${ico.arrow}</button><span class="pos" aria-live="polite">1 / ${n}</span><button type="button" class="deck-btn" data-dir="1" aria-label="Next ${cat} site">${ico.arrow}</button></div>` : ''}
+      </section>`; }).join('')}
     </div>
   </div>
 </section>
@@ -288,7 +292,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   </div>
   <div class="wrap foot-base"><span>© ${SITE.year} ${SITE.name}</span>${PROD ? `<a href="mailto:${SITE.email}">${SITE.email}</a>` : `<span>Draft ${v.toUpperCase()}: ${s.title}</span>`}</div>
 </footer>
-<script src="../shared/menu.js" defer></script><script src="../shared/filter.js" defer></script>${v==='c' ? '<script src="motion.js" defer></script>' : ''}
+<script src="../shared/menu.js" defer></script><script src="../shared/decks.js" defer></script>${v==='c' ? '<script src="motion.js" defer></script>' : ''}
 </body>
 </html>`;
 }
@@ -311,7 +315,7 @@ let html = page('c')
   .replace('href="style.css"', 'href="assets/style.css"')
   .replace('src="motion.js"', 'src="assets/motion.js"');
 fs.writeFileSync(path.join(dist, 'index.html'), html);
-for (const f of ['base.css', 'menu.js', 'filter.js', 'favicon.svg', 'kristy.jpg']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
+for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
 for (const w of WORK) for (const v of ['d', 'm']) fs.copyFileSync(path.join(__dirname, 'shared/work', `${w.key}-${v}.jpg`), path.join(assets, 'work', `${w.key}-${v}.jpg`));
 fs.copyFileSync(path.join(__dirname, 'shared', 'og.jpg'), path.join(dist, 'og.jpg'));

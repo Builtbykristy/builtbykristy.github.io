@@ -93,3 +93,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .price-groups{align-items:start}
 .founding-head span{font-family:var(--mono)}
 .about-photo img{filter:none;object-position:center 20%}
+.motion .deck .deck-stack{clip-path:inset(-40px -40px -40px -40px)}
+.motion .deck.pending .deck-stack{clip-path:inset(-40px -40px 100% -40px)}
+.motion .deck.seen .deck-stack{transition:clip-path 1s var(--out)}
+.deck{background:var(--card)}
