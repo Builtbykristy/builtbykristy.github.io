@@ -14,13 +14,13 @@ const SITE = {
 };
 
 // HVAC pieces are concepts with made-up names: Kring hasn't contacted those businesses yet,
-// so no real names, screenshots of real names, or links to the pitch demos.
+// so no real names; cards link to the renamed concept copies under /work/, never to the pitch demos.
 const WORK = [
-  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Family HVAC contractor', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
+  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Family HVAC contractor', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/coolhaven-air/',
     blurb: 'Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.' },
-  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: '24-hour AC repair', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
+  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: '24-hour AC repair', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/brightline-air/',
     blurb: 'Night-time hero for a round-the-clock AC company, built around one job: get the 2 AM caller to tap the phone number.' },
-  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Downtown AC service', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: null,
+  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Downtown AC service', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/palmline-air/',
     blurb: 'Clean, bright layout with the rating up top and a booking form that saves every request.' },
   { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
@@ -186,13 +186,13 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="section work" id="work">
   <div class="wrap">
     <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
-    <p class="sub">Concept sites for Orlando HVAC companies, plus a live ordering site for a small food business. I’ll walk you through the concepts on our call.</p></div>
+    <p class="sub">Concept sites for Orlando HVAC companies, plus a live ordering site for a small food business. Click any one to open it.</p></div>
     <div class="work-grid">
       ${WORK.map((w,i) => { const tag = w.url ? 'a' : 'article'; const attrs = w.url ? ` href="${w.url}" target="_blank" rel="noopener"` : '';
         return `<${tag} class="work-card w${i+1}${w.url ? '' : ' is-concept'}" data-ping="${w.ping}"${attrs}>
         <div class="shot">${img(w.key,'d',`${w.name} website concept, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
         <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
-        ${w.url ? `<span class="text-link">Open site ${ico.arrow}</span>` : `<span class="note">Full walkthrough on our call</span>`}</div></${tag}>`; }).join('')}
+        ${w.url ? `<span class="text-link">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</span>` : `<span class="note">Full walkthrough on our call</span>`}</div></${tag}>`; }).join('')}
     </div>
   </div>
 </section>
