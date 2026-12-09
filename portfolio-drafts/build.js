@@ -28,22 +28,22 @@ const WORK = [
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
 
-const FUNNELS = [
-  { name: '1-page funnel', price: '$650', time: 'About 7 days',
-    desc: 'One focused page that sells one offer, like same-day AC repair. Booking form and tap-to-call button built in.' },
+const FUNNELS = [   // one-page sites (a "funnel" or landing page to those who know the term)
+  { name: '1-page website', short: '1-page website', price: '$650', time: 'About 7 days',
+    desc: 'One focused page built around one offer, like same-day AC repair, with a booking form and tap-to-call button. Also called a landing page or funnel.' },
+  { name: '1-page website, standalone', short: '1-page standalone', price: '$650', time: 'About 7 days',
+    desc: 'The same simple page, handed over to your own accounts with a how-to guide and 30 days of bug fixes. No monthly fee.' },
 ];
 const FOUNDING = { price: '$350', spots: 3,
-  text: 'For my first 3 clients: your 1-page funnel for $350 instead of $650, in exchange for an honest Google review and permission to share your site as a case study. Add-ons are priced separately.' };
+  text: 'For my first 3 clients: your 1-page website for $350 instead of $650, in exchange for an honest Google review and permission to share your site as a case study. Add-ons are priced separately.' };
 const WEBSITES = [
-  { name: '1-page website, standalone', price: '$650', time: 'About 7 days',
-    desc: 'A simple one-page site, handed over to your own accounts with a how-to guide and 30 days of bug fixes. No monthly fee.' },
-  { name: 'Multi-page website', price: '$1,500', time: '2–3 weeks',
+  { name: 'Multi-page website', short: 'Multi-page', price: '$1,500', time: '2–3 weeks',
     desc: 'Up to 5 pages: home, services, about, reviews and contact, plus privacy, terms and a 404 page.' },
-  { name: 'Fully custom website', price: '$2,500', time: '4–6 weeks',
+  { name: 'Fully custom website', short: 'Fully custom', price: '$2,500', time: '4–6 weeks',
     desc: '6–12 pages with a page for each service and city, a design made from scratch, and extras like quote calculators.' },
 ];
 const INCLUDED = [
-  'Mobile-first design', 'Booking form saved to a private database', 'SSL, the padlock in the browser',
+  'Mobile-first design', 'Booking requests kept private, only you see them', 'SSL, the padlock in the browser',
   'Spam protection', 'Basic SEO setup', '2 rounds of changes',
 ];
 const PLANS = [
@@ -81,8 +81,8 @@ const FAQ = [
 const POINTS = [
   ['Mobile first', 'Built for customers calling from their phone'],
   ['Booking built in', 'Every request saved, nothing lost'],
-  ['Secure by default', 'SSL, spam protection, locked database'],
-  ['Clear pricing', 'Fixed quotes, funnels from $650'],
+  ['Secure by default', 'SSL, spam protection, your leads stay private'],
+  ['Clear pricing', 'Fixed quotes, websites from $650'],
 ];
 
 // ---------- helpers ----------
@@ -102,7 +102,7 @@ const V = {
        logo: `<span>Built by <em>Kristy</em></span>`,
        eyebrow: 'Websites for local service businesses',
        h1: 'Websites that make the phone <em>ring.</em>',
-       lead: 'I design and build mobile-first websites and funnels for HVAC, home service and local businesses, so customers can find you, trust you and book you.',
+       lead: 'I design and build mobile-first websites for HVAC, home service and local businesses, so customers can find you, trust you and book you.',
        heroVisual: () => `<div class="hero-stack" aria-hidden="true">
           <figure class="frame f1"><i></i>${img('socra','d','')}</figure>
           <figure class="frame f2"><i></i>${img('culture','d','')}</figure>
@@ -112,15 +112,15 @@ const V = {
        logo: `<b class="mark">K</b><span>Built by Kristy</span>`,
        eyebrow: 'Web design for local pros',
        h1: 'Your trade is solid. Your website should <em>be too.</em>',
-       lead: 'Mobile-first websites and booking funnels for HVAC, plumbing and home service businesses. Built to earn trust in seconds and turn visits into booked jobs.',
+       lead: 'Mobile-first websites for HVAC, plumbing and home service businesses. Built to earn trust in seconds and turn visits into booked jobs.',
        heroVisual: () => `<div class="hero-arch" aria-hidden="true"><span class="swoosh"></span>
           <div class="arch">${img('quickair','m','')}</div>
           <div class="phone">${img('socra','m','')}</div></div>` },
   c: { title: 'Bold studio', fonts: 'family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500',
        logo: `<span>builtby<em>kristy</em></span>`, h1lines: true,
-       eyebrow: '// Websites + funnels for local business',
+       eyebrow: '// Websites for local business',
        h1: 'Built to book. <em>Built by Kristy.</em>',
-       lead: 'Fast, mobile-first websites and one-page funnels for US service businesses. Every site ships with a working booking form, SSL and a locked-down database.',
+       lead: 'Fast, mobile-first websites for US service businesses. Every site comes with a working booking form and SSL, and your leads stay private.',
        heroVisual: () => `<div class="stage" aria-hidden="true">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
             <div class="view">${WORK.map((w,i) => `<img src="../shared/work/${w.key}-d.jpg" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div>
@@ -140,12 +140,12 @@ function page(v) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- draft: remove when it replaces the homepage -->
-<title>${SITE.name} · Websites and funnels for local service businesses</title>
-<meta name="description" content="Mobile-first websites and one-page funnels for US local service businesses. Booking forms, security and care plans included. Funnels from $650.">
+<title>${SITE.name} · Websites for local service businesses</title>
+<meta name="description" content="Mobile-first websites for US local service businesses. Booking forms, security and care plans included. Websites from $650.">
 <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${SITE.name} · Websites and funnels that book jobs">
-<meta property="og:description" content="Mobile-first websites and one-page funnels for US local service businesses. Funnels from $650.">
+<meta property="og:title" content="${SITE.name} · Websites that book jobs">
+<meta property="og:description" content="Mobile-first websites for US local service businesses. Websites from $650.">
 <meta property="og:url" content="${SITE.url}/">
 <meta property="og:image" content="${SITE.url}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -181,7 +181,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
         <a class="btn btn-primary btn-lg" href="#work">See my work</a>
         <a class="btn btn-ghost btn-lg" href="#pricing">View pricing</a>
       </div>
-      ${v==='c' ? `<dl class="from">${FUNNELS.concat(WEBSITES.slice(1)).map(r => `<div><dt>${r.name.replace(' website','')}</dt><dd>${r.price}</dd></div>`).join('')}</dl>` : ''}
+      ${v==='c' ? `<dl class="from">${[FUNNELS[0], ...WEBSITES].map(r => `<div><dt>${r.short}</dt><dd>${r.price}</dd></div>`).join('')}</dl>` : ''}
     </div>
     ${s.heroVisual()}
   </div>
@@ -212,10 +212,10 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   <div class="wrap">
     <div class="section-head">${eb('Services')}<h2>Two ways to get more calls.</h2></div>
     <div class="svc-grid">
-      <article class="svc">${v==='c'?'':'<span class="num">01</span>'}<h3>One-page funnels</h3>
-        <p>A single page built around one offer, like same-day repair or a free estimate. Perfect for ads, Google and seasonal promos.</p>
+      <article class="svc">${v==='c'?'':'<span class="num">01</span>'}<h3>One-page websites</h3>
+        <p>A single page built around one offer, like same-day repair or a free estimate. Great for a new business, ads and seasonal promos.</p>
         ${list(['One clear offer and call to action','Booking form and tap-to-call','Ready in about 7 days'])}</article>
-      <article class="svc">${v==='c'?'':'<span class="num">02</span>'}<h3>Websites</h3>
+      <article class="svc">${v==='c'?'':'<span class="num">02</span>'}<h3>Multi-page websites</h3>
         <p>A full site that explains what you do, where you work and why people trust you, with a page for every service.</p>
         ${list(['Service, about, reviews and contact pages','Service-area or city pages','Built for Google and for phones'])}</article>
     </div>
@@ -227,8 +227,8 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     <div class="section-head">${eb('Pricing')}<h2>Clear prices, no surprises.</h2>
     <p class="sub">One-time build price, 50% to start and 50% at launch. Then pick a care plan, or take the site standalone at no extra cost.</p></div>
     <div class="price-groups">
-      <div class="price-group"><h3>Funnels</h3>${FUNNELS.map(priceRow).join('')}<div class="founding"><p class="founding-head"><strong>Founding client offer</strong><span>${FOUNDING.price}</span></p><p>${FOUNDING.text}</p></div></div>
-      <div class="price-group"><h3>Websites</h3>${WEBSITES.map(priceRow).join('')}</div>
+      <div class="price-group"><h3>One-page websites</h3>${FUNNELS.map(priceRow).join('')}<div class="founding"><p class="founding-head"><strong>Founding client offer</strong><span>${FOUNDING.price}</span></p><p>${FOUNDING.text}</p></div></div>
+      <div class="price-group"><h3>Bigger websites</h3>${WEBSITES.map(priceRow).join('')}</div>
     </div>
     <div class="included"><h3>Every build includes</h3>${list(INCLUDED)}
       <p class="fine">You own your domain. It costs about $15–20 a year, paid at cost.</p></div>
@@ -282,7 +282,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <footer class="site-footer">
   <div class="wrap foot-grid">
-    <div><a class="logo" href="#top">${s.logo}</a><p>Websites and funnels for local service businesses.</p></div>
+    <div><a class="logo" href="#top">${s.logo}</a><p>Websites for local service businesses.</p></div>
     <nav aria-label="Footer">${nav.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
     <div><a href="mailto:${SITE.email}">${SITE.email}</a></div>
   </div>
