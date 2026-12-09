@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept: Brightline Air | 24-Hour AC Repair in Orlando</title>
+<meta name="description" content="Concept website design for Brightline Air, a 24-hour HVAC contractor in Orlando, FL. Prepared by Built by Kristy.">
+<meta name="theme-color" content="#0b1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script id="site-config">
+/*
+  SITE CONFIG: every business detail for this demo lives in this one block.
+  CONCEPT: made-up business name, placeholder phone, email and address, sample reviews.
+*/
+window.SITE = {
+  name: "Brightline Air",
+  city: "Orlando",
+  timeZone: "America/New_York",
+  phone: "(407) 555-0123",            // placeholder for the demo
+  phoneHref: "+14075550123",
+  email: "hello@example.com",         // placeholder for the demo
+  address: { street: "100 Main St", city: "Orlando", state: "FL", zip: "32810" },
+  hours: "Open 24 hours, 7 days a week",
+  licence: "",                        // empty shows "Licence # [to confirm]"
+  rating: "4.9",
+  reviewCount: 85,
+  reviewsUrl: "#reviews",
+  mapEmbed: "https://maps.google.com/maps?q=Orlando%2C%20FL&z=11&output=embed",
+  // Sample reviews written for this concept (not real customers).
+  reviews: [
+    {
+      "name": "Sample review",
+      "text": "Called at midnight with no AC and a tech was here within the hour. Honest price, no upsell."
+    },
+    {
+      "name": "Sample review",
+      "text": "They installed our unit and come back every six months for a tune-up. Always on time."
+    },
+    {
+      "name": "Sample review",
+      "text": "Kind, quick and explained everything. Highly recommend."
+    }
+  ]
+};
+</script>
+<style>
+:root{
+  --night:#0b1320;
+  --night-2:#121d2e;
+  --night-3:#1b2a40;
+  --line-d:rgba(255,255,255,.12);
+  --on:#eef2f7;
+  --on-2:#b3bfce;
+  --paper:#f5f2ec;
+  --paper-2:#ebe5da;
+  --ink:#0b1320;
+  --body:#3b4554;
+  --mute:#5c6676;
+  --line:#ddd5c8;
+  --flame:#ff7a3d;
+  --flame-hi:#ff935f;
+  --ice:#7fd3ff;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--pill:999px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"DM Sans",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --wrap:min(1240px,100% - 2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--night-3) var(--night)}
+body{margin:0;background:var(--night);color:var(--on);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+::selection{background:var(--flame);color:var(--night)}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.03em;line-height:1}
+p{margin:0}
+.wrap{width:var(--wrap);margin-inline:auto}
+.icon{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--flame);color:var(--night);padding:.6rem 1rem;border-radius:var(--pill);font-weight:600;z-index:100;text-decoration:none}
+.skip:focus{top:1rem}
+.mono{font-family:var(--mono);font-size:.82rem;letter-spacing:.02em}
+.tbc{background:rgba(255,122,61,.16);color:var(--flame-hi);border-radius:6px;padding:0 .35em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.4rem;border-radius:var(--r-md);font:600 1rem/1.2 var(--text);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s var(--ease),color .25s}
+.btn-flame{background:var(--flame);color:var(--night)}
+.btn-flame:hover{background:var(--flame-hi);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(255,122,61,.8)}
+.btn-ghost{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--on);background:rgba(255,255,255,.06)}
+.btn-ink{background:var(--night);color:var(--on)}
+.btn-ink:hover{background:var(--night-3);transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+
+/* Top */
+.top{position:absolute;inset:0 0 auto;z-index:20}
+.sample{background:var(--flame);color:var(--night);font-size:.82rem;font-weight:500;text-align:center;padding:.45rem 1rem;line-height:1.35}
+.sample a{font-weight:700}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.03em;color:var(--on)}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--flame);box-shadow:16px 0 0 var(--ice)}
+.brand span{margin-left:18px}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:1.8rem}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--on-2)}
+.nav ul a:hover{color:var(--on)}
+.nav .btn{min-height:46px;padding:.55rem 1rem}
+@media (min-width:960px){.nav ul{display:flex}}
+
+/* Hero: night dispatch */
+.hero{position:relative;min-height:max(100vh,640px);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:9rem 0 3rem}
+.scene{position:absolute;z-index:-3}
+.scene img{width:100%;height:100%;object-fit:cover}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .chill{position:absolute;inset:0;background:linear-gradient(200deg,rgba(127,211,255,.3),rgba(11,19,32,0) 60%);opacity:0;transition:opacity 2s var(--ease)}
+.hero.arrived .chill{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(11,19,32,.92) 0%,rgba(11,19,32,.6) 45%,rgba(11,19,32,0) 75%),linear-gradient(0deg,rgba(11,19,32,.85) 0%,rgba(11,19,32,0) 45%)}
+.road{fill:none;stroke:rgba(255,255,255,.3);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+.trail{fill:none;stroke:var(--flame);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(255,122,61,.7))}
+.van{fill:var(--flame);stroke:#fff;stroke-width:3}
+.ring{fill:none;stroke:var(--flame);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.hero.arrived .ring{animation:ring 1.6s var(--ease) 2}
+@keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.8)}}
+.hero-grid{display:grid;gap:2rem;align-items:end}
+.hero h1{font-size:clamp(3.1rem,9vw,7rem);font-weight:800;line-height:.9;letter-spacing:-.045em;max-width:11ch}
+.hero h1 span{color:var(--flame)}
+.hero-lede{max-width:30rem;margin-top:1.4rem;font-size:1.15rem;color:var(--on-2)}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.dispatch{background:rgba(11,19,32,.82);border:1px solid var(--line-d);border-radius:var(--r-lg);padding:1.2rem 1.3rem;max-width:340px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;color:var(--on-2)}
+.d-head b{color:var(--on);font:500 1.1rem var(--mono)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;position:relative}
+.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line-d)}
+.steps li{position:relative;display:flex;align-items:center;gap:.8rem;color:var(--on-2);transition:color .4s}
+.steps li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);flex:none;z-index:1;transition:background-color .4s,box-shadow .4s}
+.steps li.on{color:var(--on)}
+.steps li.on::before{background:var(--flame);box-shadow:inset 0 0 0 2px var(--flame),0 0 0 4px rgba(255,122,61,.22)}
+.steps li.last.on{color:var(--ice);font-weight:600}
+.steps li.last.on::before{background:var(--ice);box-shadow:inset 0 0 0 2px var(--ice),0 0 0 4px rgba(127,211,255,.25)}
+@media (min-width:960px){.hero-grid{grid-template-columns:1fr auto}.dispatch{margin-bottom:.5rem;width:320px}}
+.d-head{gap:1rem;white-space:nowrap}
+.find-card .tbc{color:#a3410f;background:#ffe4d6}
+
+/* Status strip */
+.status{border-block:1px solid var(--line-d);background:var(--night-2)}
+.status ul{list-style:none;margin:0 auto;padding:1rem 0;display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;justify-content:space-between;text-transform:uppercase;color:var(--on-2)}
+.status li{display:flex;align-items:center;gap:.6rem}
+.status b{color:var(--on);font-weight:500}
+.live{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.status .star{color:var(--flame)}
+
+/* Light sections */
+.light{background:var(--paper);color:var(--body)}
+.light h2,.light h3{color:var(--ink)}
+.sec{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+
+/* Problem picker */
+.pick-grid{display:grid;gap:2.5rem}
+.pick-intro p{margin-top:1rem;font-size:1.12rem;max-width:28rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{font:500 1rem var(--text);padding:.75rem 1.1rem;border-radius:var(--pill);border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--ease);min-height:48px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.answer{margin-top:1.25rem;background:#fff;border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2rem);border:1px solid var(--line);display:grid;gap:1rem}
+.answer h3{font-size:clamp(1.5rem,3vw,2rem)}
+.answer .means{display:flex;gap:.6rem;align-items:flex-start;color:var(--body)}
+.answer .means .icon{color:var(--flame);margin-top:.25em}
+.answer .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
+.answer .btn-ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.answer .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+@media (min-width:960px){.pick-grid{grid-template-columns:.8fr 1.2fr;gap:4rem}}
+
+/* Photo band with services */
+.band{position:relative;isolation:isolate;overflow:hidden}
+.band>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,19,32,.9),rgba(11,19,32,.55) 60%,rgba(11,19,32,.35))}
+.svc-grid{display:grid;gap:2.5rem;align-items:center}
+.svc-head p{margin-top:1.2rem;color:var(--on-2);font-size:1.12rem;max-width:28rem}
+.svc-list{list-style:none;margin:0;padding:.5rem;background:var(--paper);border-radius:var(--r-lg);color:var(--body)}
+.svc-list li{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:1.1rem 1rem;border-bottom:1px solid var(--line)}
+.svc-list li:last-child{border-bottom:0}
+.svc-list .icon{grid-row:span 2;width:26px;height:26px;color:var(--ink);margin-top:.15rem}
+.svc-list h3{font-size:1.35rem;color:var(--ink);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.tag{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:.25rem .55rem;border-radius:var(--pill);background:var(--flame);color:var(--night)}
+.tag.ice{background:#d8f1ff;color:var(--ink)}
+.tag.sand{background:var(--paper-2);color:var(--ink)}
+@media (min-width:960px){.svc-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem}}
+
+/* Timeline */
+.how{background:var(--night-2)}
+.how ol{list-style:none;margin:3rem 0 0;padding:0;display:grid;gap:2rem;counter-reset:s}
+.how li{position:relative;padding-top:1.5rem;border-top:2px solid var(--line-d)}
+.how li::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-.85rem;left:0;background:var(--night-2);padding-right:.75rem;font:500 .9rem var(--mono);color:var(--flame)}
+.how h3{font-size:1.6rem}
+.how p{margin-top:.6rem;color:var(--on-2)}
+@media (min-width:768px){.how ol{grid-template-columns:repeat(3,1fr)}}
+
+/* Reviews over photo */
+.reviews{position:relative;isolation:isolate;overflow:hidden}
+.reviews>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.reviews::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,19,32,.8)}
+.rev-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem}
+.score{display:flex;align-items:center;gap:1rem}
+.score b{font:800 clamp(3.5rem,9vw,6rem)/.85 var(--display);letter-spacing:-.05em}
+.stars{display:flex;gap:2px;color:var(--flame)}
+.stars svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.rev-grid{display:grid;gap:1.25rem}
+.lead-q{margin:0;font:700 clamp(1.6rem,3.4vw,2.6rem)/1.15 var(--display);letter-spacing:-.02em}
+.lead-q+figcaption{margin-top:1.25rem;color:var(--on-2)}
+.small-q{margin:0;background:rgba(18,29,46,.9);border:1px solid var(--line-d);border-radius:var(--r-lg);padding:1.4rem}
+.small-q blockquote{margin:0;color:var(--on)}
+.small-q figcaption{margin-top:1rem;color:var(--on-2);font-size:.9rem}
+.rev-foot{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;color:var(--on-2)}
+@media (min-width:960px){.rev-grid{grid-template-columns:1.4fr 1fr;gap:3rem;align-items:start}.rev-side{display:grid;gap:1.25rem}}
+
+/* FAQ */
+.faq-grid{display:grid;gap:2rem}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 0;font:700 1.35rem/1.2 var(--display);color:var(--ink);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .icon{transition:transform .35s var(--ease);color:var(--flame)}
+.faq details[open] summary .icon{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.3rem;max-width:40rem}
+@media (min-width:960px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:4rem}}
+
+/* Map */
+.find{position:relative;background:var(--night-2)}
+.find iframe{display:block;width:100%;height:560px;border:0;filter:grayscale(.2)}
+.find-card{background:var(--paper);color:var(--body);border-radius:var(--r-lg);padding:1.75rem;display:grid;gap:1.1rem;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.find-card h2{color:var(--ink);font-size:2rem}
+.find-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.find-card li,.find-card li a{display:flex;gap:.65rem;align-items:flex-start;color:var(--ink);text-decoration:none;font-weight:500}
+.find-card li a:hover{text-decoration:underline}
+.find-card .icon{margin-top:.2em;color:var(--mute)}
+@media (min-width:900px){.find-card{position:absolute;left:max(1.25rem,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:380px}}
+@media (max-width:899px){.find-card{margin:-3rem 1.25rem 0;position:relative}.find{padding-bottom:3rem}.find iframe{height:380px}}
+
+/* Book */
+.book-grid{display:grid;gap:2.5rem}
+.book-side p{margin-top:1rem;color:var(--on-2);font-size:1.1rem;max-width:28rem}
+.bigcall{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;font:800 clamp(1.8rem,4vw,2.8rem)/1 var(--display);letter-spacing:-.03em;color:var(--flame);text-decoration:none;white-space:nowrap}
+.bigcall:hover{text-decoration:underline}
+.form{background:var(--night-2);border:1px solid var(--line-d);border-radius:var(--r-lg);padding:clamp(1.4rem,4vw,2.25rem);display:grid;gap:1rem}
+.row2{display:grid;gap:1rem}
+@media (min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--on);background:var(--night);border:1.5px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:.85rem 1rem;min-height:52px;width:100%;caret-color:var(--flame);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8c98a8}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--flame);box-shadow:0 0 0 4px rgba(255,122,61,.25)}
+.field[data-invalid] input{border-color:#ff6b6b}
+.err{font-size:.86rem;color:#ff9a9a}
+.hp{position:absolute;left:-9999px}
+.form .btn{width:100%}
+.note{font-size:.86rem;color:var(--on-2);text-align:center}
+.done{display:none;text-align:center;padding:2rem 1rem}
+.done.show{display:block}
+.done h3{font-size:1.8rem;margin-top:.75rem}
+.done p{color:var(--on-2);margin-top:.5rem}
+@media (min-width:960px){.book-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}}
+
+footer{border-top:1px solid var(--line-d);padding:3rem 0 6.5rem;color:var(--on-2);font-size:.92rem}
+footer .wrap{display:grid;gap:1.5rem}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.credit a{color:var(--flame);font-weight:600}
+
+.callbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:30;display:flex;gap:.5rem;padding:.5rem;background:rgba(18,29,46,.96);border:1px solid var(--line-d);border-radius:var(--r-lg);transform:translateY(150%);transition:transform .5s var(--ease)}
+.callbar.show{transform:none}
+.callbar .btn{flex:1;min-height:48px}
+@media (min-width:960px){.callbar{display:none}footer{padding-bottom:3rem}}
+@media (max-width:440px){.nav .callnum{display:none}.nav .call-btn::after{content:"Call"}}
+@media (max-width:480px){.ctas .btn{flex:1 1 100%}}
+
+.js .hero .rv{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .hero .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .hero .rv{opacity:1;transform:none}}
+/* callbar clearance */@media (max-width:959px){footer{padding-bottom:6.5rem}}
+/* concept: no Google links */[data-reviews]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+</defs></svg>
+
+<div class="top">
+  <p class="sample">Concept design by <a href="https://builtbykristy.com">Built by Kristy</a>. The business name is made up.</p>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Brightline Air, home"><i aria-hidden="true"></i><span data-k="name"></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#problem">What&rsquo;s wrong?</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#find">Find us</a></li>
+    </ul></nav>
+    <a class="btn btn-flame call-btn" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span class="callnum" data-k="phone"></span></a>
+  </header>
+</div>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="scene" id="scene" aria-hidden="true">
+    <img src="images/hero-night.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="chill"></div>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+      <path class="road" d="M -40 880 C 260 840, 470 900, 690 820 S 950 720, 1040 700"/>
+      <path class="trail" id="trail" d="M -40 880 C 260 840, 470 900, 690 820 S 950 720, 1040 700"/>
+      <circle class="ring" cx="1040" cy="700" r="16"/>
+      <circle class="van" id="van" cx="-40" cy="880" r="13"/>
+    </svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title" class="rv">Hot house at 2&nbsp;AM? <span>The line is open.</span></h1>
+      <p class="hero-lede rv">Heating and air conditioning help from a local crew on Main Street, open 24 hours, every day of the week.</p>
+      <div class="ctas rv">
+        <a class="btn btn-flame" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call <span data-k="phone"></span></a>
+        <a class="btn btn-ghost" href="#book">Request a visit<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="dispatch rv" role="img" aria-label="A late-night service call: call answered, tech on the way, at your door, cool again">
+      <div class="d-head mono" aria-hidden="true"><span>SERVICE CALL</span><b id="dTime">--:--</b></div>
+      <ol class="steps" aria-hidden="true">
+        <li>Call answered</li>
+        <li>Tech on the way</li>
+        <li>At your door</li>
+        <li class="last">Cool again</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="status mono">
+  <ul class="wrap">
+    <li><i class="live" aria-hidden="true"></i><b>Open now</b> · 24 hours, 7 days</li>
+    <li><span class="star" aria-hidden="true">★</span><b><span data-k="rating"></span></b> from <span data-k="reviewCount"></span> reviews</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-k="address.street"></span></li>
+  </ul>
+</div>
+
+<section class="light sec" id="problem" aria-labelledby="pick-title">
+  <div class="wrap pick-grid">
+    <div class="pick-intro">
+      <h2 class="h2" id="pick-title">What&rsquo;s going on?</h2>
+      <p>Tap what sounds like your system. We&rsquo;ll tell you what it usually means, then you can call or book with it already filled in.</p>
+    </div>
+    <div>
+      <div class="chips" role="tablist" aria-label="Pick a problem" id="chips"></div>
+      <div class="answer" id="answer" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="services" aria-labelledby="svc-title">
+  <img src="images/house.jpg" alt="" width="1200" height="800" loading="lazy">
+  <div class="wrap svc-grid">
+    <div class="svc-head">
+      <h2 class="h2" id="svc-title">Everything that keeps an Orlando home cool.</h2>
+      <p>From a quick repair on a hot night to a whole new system, one call gets an HVAC pro on the way.</p>
+      <div class="ctas"><a class="btn btn-flame" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call any hour</a></div>
+    </div>
+    <ul class="svc-list">
+      <li><svg class="icon"><use href="#i-wrench"/></svg><h3>AC repair <span class="tag">Same-day</span></h3><p>Warm air, no air or a unit that won&rsquo;t switch on. We aim to get you cool the same day.</p></li>
+      <li><svg class="icon"><use href="#i-home"/></svg><h3>New systems <span class="tag ice">Free estimate</span></h3><p>Replacements and upgrades explained in plain words, with a free estimate first.</p></li>
+      <li><svg class="icon"><use href="#i-gauge"/></svg><h3>Tune-ups <span class="tag sand">Ask about the special</span></h3><p>A check-up that helps your system get through an Orlando summer.</p></li>
+      <li><svg class="icon"><use href="#i-sun"/></svg><h3>Heating</h3><p>Heating checks and repairs for the cool nights, too.</p></li>
+      <li><svg class="icon"><use href="#i-wind"/></svg><h3>Ducts, airflow &amp; thermostats</h3><p>Hot rooms, weak vents and thermostat upgrades, traced to the source.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how sec" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 class="h2" id="how-title">Getting cool again is simple.</h2>
+    <ol>
+      <li><h3>Call or send a request</h3><p>Tell us what&rsquo;s happening and where you are. Day or night, the line is open.</p></li>
+      <li><h3>A tech takes a look</h3><p>We check your system and explain the options in plain words, with the price before any work starts.</p></li>
+      <li><h3>Back to comfortable</h3><p>Your home cools down and you get back to your day, or your night&rsquo;s sleep.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="reviews sec" id="reviews" aria-labelledby="rev-title">
+  <img src="images/band.jpg" alt="" width="1600" height="2000" loading="lazy">
+  <div class="wrap">
+    <div class="rev-top">
+      <h2 class="h2" id="rev-title">What Orlando neighbors say.</h2>
+      <div class="score"><b data-k="rating"></b><div><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p class="mono"><span data-k="reviewCount"></span> REVIEWS</p></div></div>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+    <div class="rev-foot">
+      <p><strong>Sample reviews</strong>, written for this concept.</p>
+      <a class="btn btn-ghost" data-reviews target="_blank" rel="noopener" href="#">Read all <span data-k="reviewCount"></span> reviews on Google<svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="light sec faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 class="h2" id="faq-title">Fair questions.</h2>
+    <div>
+      <details open><summary>Can you come tonight?<svg class="icon"><use href="#i-plus"/></svg></summary><p>We&rsquo;re open 24 hours, every day. Call, tell us what&rsquo;s happening, and we&rsquo;ll give you the earliest time we can be there.</p></details>
+      <details><summary>What will it cost?<svg class="icon"><use href="#i-plus"/></svg></summary><p>You&rsquo;ll hear the price before any work starts. One neighbor put it simply: &ldquo;no hidden fees.&rdquo;</p></details>
+      <details><summary>Will you try to sell me a new system?<svg class="icon"><use href="#i-plus"/></svg></summary><p>If a repair makes sense, we repair it. We only talk replacement when the numbers say so, and that estimate is free.</p></details>
+      <details><summary>Do you work on heating too?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Yes. Heating, airflow, thermostats and tune-ups, as well as AC repair and new systems.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find" aria-labelledby="find-title">
+  <iframe id="mapFrame" title="Map showing Brightline Air on Main Street, Orlando" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="find-card">
+    <h2 id="find-title">Find us on Main&nbsp;Street.</h2>
+    <ul>
+      <li><svg class="icon"><use href="#i-pin"/></svg><span><span data-k="address.street"></span><br><span data-k="address.city"></span>, <span data-k="address.state"></span> <span data-k="address.zip"></span></span></li>
+      <li><svg class="icon"><use href="#i-clock"/></svg><span data-k="hours"></span></li>
+      <li><a data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span data-k="phone"></span></a></li>
+      <li><a data-mail href="#"><svg class="icon"><use href="#i-mail"/></svg><span data-k="email"></span></a></li>
+      <li><svg class="icon"><use href="#i-shield"/></svg><span id="licence"></span></li>
+      <li><a data-reviews target="_blank" rel="noopener" href="#"><svg class="icon"><use href="#i-ext"/></svg>Get directions</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="book" aria-labelledby="book-title">
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <h2 class="h2" id="book-title">Request a visit.</h2>
+      <p>Send the basics and we&rsquo;ll call you back to confirm a time. For something urgent, calling is fastest, any hour.</p>
+      <a class="bigcall" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg><span data-k="phone"></span></a>
+    </div>
+    <div>
+      <form class="form" id="bookForm" novalidate>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="row2">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" placeholder="First and last name"><span class="err" id="e-name" aria-live="polite"></span></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="(407) 000-0000"><span class="err" id="e-phone" aria-live="polite"></span></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-svc">What&rsquo;s going on?</label><select id="f-svc" name="service"></select></div>
+          <div class="field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="32810"></div>
+        </div>
+        <div class="field"><label for="f-msg">Anything else? <span style="font-weight:400;color:var(--on-2)">(optional)</span></label><textarea id="f-msg" name="message" maxlength="600" placeholder="e.g. Upstairs is warm and the unit is buzzing"></textarea></div>
+        <button class="btn btn-flame" type="submit" id="submitBtn"><span>Send request</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="note">Sample form: nothing is sent yet.</p>
+      </form>
+      <div class="form done" id="done" role="status" tabindex="-1">
+        <svg class="icon" style="width:40px;height:40px;color:var(--ice);margin:0 auto"><use href="#i-check"/></svg>
+        <h3>Request received</h3>
+        <p>On the live site, the team would call you back to confirm a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="#top"><i aria-hidden="true"></i><span data-k="name"></span></a>
+      <p><span data-k="address.street"></span>, <span data-k="address.city"></span>, <span data-k="address.state"></span> · <a data-tel href="#"><span data-k="phone"></span></a></p>
+    </div>
+    <p class="credit">Concept by <a href="https://builtbykristy.com">Built by Kristy</a>. Made-up business name; phone, email, address, rating and reviews are placeholders. Photos: Unsplash.</p>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar" aria-label="Quick contact">
+  <a class="btn btn-flame" data-tel href="#"><svg class="icon"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn-ghost" href="#book">Request</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+var S=window.SITE;
+function get(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+// Business details from the config block
+document.querySelectorAll('[data-k]').forEach(function(el){var v=get(S,el.dataset.k);if(v!=null)el.textContent=v});
+document.querySelectorAll('[data-tel]').forEach(function(a){a.href='tel:'+S.phoneHref;if(!a.textContent.trim())a.setAttribute('aria-label','Call '+S.phone)});
+document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+S.email});
+document.querySelectorAll('[data-reviews]').forEach(function(a){a.href=S.reviewsUrl});
+document.getElementById('mapFrame').src=S.mapEmbed;
+document.getElementById('licence').innerHTML=S.licence?('Licence # '+S.licence):'<span class="tbc">Licence # [to confirm]</span>';
+// Reviews
+(function(){
+  var g=document.getElementById('revGrid'),r=S.reviews;
+  function fig(rv,cls){var f=document.createElement('figure');f.className=cls;f.style.margin='0';var q=document.createElement('blockquote');q.textContent='“'+rv.text+'”';if(cls==='lead'){q.className='lead-q'}f.appendChild(q);var c=document.createElement('figcaption');c.className='mono';c.textContent=rv.name.toUpperCase()+' · CONCEPT';f.appendChild(c);return f}
+  g.appendChild(fig(r[0],'lead'));var side=document.createElement('div');side.className='rev-side';r.slice(1).forEach(function(x){side.appendChild(fig(x,'small-q'))});g.appendChild(side);
+})();
+// Problem picker
+(function(){
+  var P=[
+    {k:'AC isn’t cooling',t:'It runs, but the air isn’t cold.',m:'Often a refrigerant leak, a failed capacitor or a frozen coil. A quick test usually finds it.'},
+    {k:'Strange noise or smell',t:'Buzzing, rattling or a burning smell.',m:'Switch the system off and call. Noises and smells are early warnings worth catching.'},
+    {k:'Water leak',t:'Water pooling by the indoor unit.',m:'Usually a clogged drain line. Left alone it can damage floors and ceilings.'},
+    {k:'Heating problem',t:'No heat on a cool night.',m:'Could be the thermostat, a tripped safety switch or a worn part. We check the simple things first.'},
+    {k:'Tune-up',t:'Ready for summer?',m:'A yearly check, clean and test catches small problems before the heat does. Ask about the special.'},
+    {k:'New system quote',t:'Thinking about a replacement?',m:'We’ll size it properly and explain the options in plain words. The estimate is free.'}
+  ];
+  var chips=document.getElementById('chips'),ans=document.getElementById('answer'),sel=document.getElementById('f-svc');
+  P.forEach(function(p,i){var o=document.createElement('option');o.textContent=p.k;sel.appendChild(o);
+    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','tab');b.id='chip'+i;b.textContent=p.k;b.addEventListener('click',function(){show(i)});chips.appendChild(b)});
+  function show(i){chips.querySelectorAll('.chip').forEach(function(c,j){c.setAttribute('aria-selected',j===i);c.tabIndex=j===i?0:-1});ans.setAttribute('aria-labelledby','chip'+i);
+    var p=P[i];ans.innerHTML='<h3></h3><p class="means"><svg class="icon"><use href="#i-info"/></svg><span></span></p><div class="row"><a class="btn btn-flame" data-tel href="tel:'+S.phoneHref+'"><svg class="icon"><use href="#i-phone"/></svg>Call now</a><a class="btn btn-ghost" href="#book">Book with this filled in</a></div>';
+    ans.querySelector('h3').textContent=p.t;ans.querySelector('.means span').textContent=p.m;
+    ans.querySelector('a[href="#book"]').addEventListener('click',function(){sel.selectedIndex=i});}
+  chips.addEventListener('keydown',function(e){var cur=[].indexOf.call(chips.children,document.activeElement);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(cur+(e.key==='ArrowRight'?1:-1)+P.length)%P.length;show(n);chips.children[n].focus()}});
+  show(0);
+})();
+// Hero entrance
+(function(){var els=document.querySelectorAll('.hero .rv');els.forEach(function(e,i){e.style.transitionDelay=(i*100)+'ms'});requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(e){e.classList.add('in')})})})})();
+// Night dispatch: keep the house in view at any screen shape, then draw the route
+(function(){
+  var hero=document.querySelector('.hero'),scene=document.getElementById('scene');
+  function fit(){var w=hero.clientWidth,h=hero.clientHeight,W=Math.max(w,h*16/9),H=W*9/16;var left=Math.min(0,Math.max(w-W,w*(w<700?.72:.62)-W*.65));scene.style.width=W+'px';scene.style.height=H+'px';scene.style.left=left+'px';scene.style.top=((h-H)/2)+'px'}
+  fit();addEventListener('resize',fit);
+  var trail=document.getElementById('trail'),van=document.getElementById('van'),steps=document.querySelectorAll('.steps li');
+  var L=trail.getTotalLength();trail.style.strokeDasharray=L;trail.style.strokeDashoffset=L;
+  function tick(){try{document.getElementById('dTime').textContent=new Intl.DateTimeFormat('en-US',{timeZone:S.timeZone,hour:'numeric',minute:'2-digit'}).format(new Date())}catch(e){}}
+  tick();setInterval(tick,15000);
+  function at(k){var p=trail.getPointAtLength(L*k);van.setAttribute('cx',p.x);van.setAttribute('cy',p.y);trail.style.strokeDashoffset=L*(1-k)}
+  function on(i){if(steps[i])steps[i].classList.add('on')}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){at(1);for(var i=0;i<4;i++)on(i);hero.classList.add('arrived');return}
+  setTimeout(function(){on(0);setTimeout(function(){on(1);var st=performance.now(),dur=2800;
+    (function step(n){var x=Math.min(1,(n-st)/dur),k=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;at(k);
+      if(x<1)requestAnimationFrame(step);else{on(2);hero.classList.add('arrived');setTimeout(function(){on(3)},900)}})(st)},700)},600);
+})();
+// Mobile call bar after the hero
+(function(){var bar=document.getElementById('callbar'),hero=document.querySelector('.hero'),book=document.getElementById('book');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){bar.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(hero);new IntersectionObserver(function(e){b=e[0].isIntersecting;u()},{threshold:.15}).observe(book)})();
+// Hide broken photos gracefully
+document.querySelectorAll('img').forEach(function(img){function hide(){img.style.visibility='hidden'}if(img.complete&&img.naturalWidth===0)hide();else img.addEventListener('error',hide)});
+// Sample form (Firebase later)
+(function(){
+  var f=document.getElementById('bookForm'),done=document.getElementById('done'),btn=document.getElementById('submitBtn');
+  function check(id,msg,test){var i=document.getElementById(id),fld=i.closest('.field'),e=fld.querySelector('.err');var ok=test(i.value.trim());if(ok){fld.removeAttribute('data-invalid');i.removeAttribute('aria-invalid');e.textContent=''}else{fld.setAttribute('data-invalid','');i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id);e.textContent=msg}return ok}
+  f.addEventListener('submit',function(ev){ev.preventDefault();if(document.getElementById('f-web').value)return;
+    var a=check('f-name','Please add your name so we know who to ask for.',function(v){return v.length>1});
+    var b=check('f-phone','Please add a phone number with at least 10 digits.',function(v){return v.replace(/\D/g,'').length>=10});
+    if(!(a&&b)){(a?document.getElementById('f-phone'):document.getElementById('f-name')).focus();return}
+    btn.disabled=true;btn.querySelector('span').textContent='Sending…';setTimeout(function(){f.style.display='none';done.classList.add('show');done.focus()},700)});
+})();
+</script>
+</body>
+</html>
