@@ -314,9 +314,15 @@ let html = page('c')
   .replace(/\.\.\/shared\//g, 'assets/')
   .replace('href="style.css"', 'href="assets/style.css"')
   .replace('src="motion.js"', 'src="assets/motion.js"');
-fs.writeFileSync(path.join(dist, 'index.html'), html);
 for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
 for (const w of WORK) for (const v of ['d', 'm']) fs.copyFileSync(path.join(__dirname, 'shared/work', `${w.key}-${v}.jpg`), path.join(assets, 'work', `${w.key}-${v}.jpg`));
+// Cache-bust: each asset URL gets ?v=<content hash>, so a visitor never mixes new HTML with an old cached CSS/JS/image.
+const crypto = require('crypto');
+html = html.replace(/(["(])(assets\/[^"')?\s]+)/g, (m, q, p) => {
+  const f = path.join(dist, p);
+  return fs.existsSync(f) ? `${q}${p}?v=${crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}` : m;
+});
+fs.writeFileSync(path.join(dist, 'index.html'), html);
 fs.copyFileSync(path.join(__dirname, 'shared', 'og.jpg'), path.join(dist, 'og.jpg'));
 console.log('built dist/');
