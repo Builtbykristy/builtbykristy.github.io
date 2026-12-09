@@ -1,125 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Built by Kristy — Websites & Automations</title>
-  <meta name="description" content="Websites, funnels and automations for coaches and service businesses. Portfolio launching soon.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ivory: #FAF6EF;
-      --ink: #2B2420;
-      --muted: #6E6259;
-      --rust: #B5532E;
-      --amber: #E3A33B;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: "Inter", system-ui, sans-serif;
-      line-height: 1.6;
-    }
-    header, footer { padding: 28px 7vw; }
-    .logo {
-      font-family: "Fraunces", serif;
-      font-weight: 600;
-      font-size: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-    .logo span { color: var(--rust); }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 7vw 8vh;
-      max-width: 900px;
-    }
-    .tag {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--rust);
-      border: 1px solid var(--rust);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 28px;
-    }
-    h1 {
-      font-family: "Fraunces", serif;
-      font-weight: 500;
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 24px;
-    }
-    h1 em { font-style: italic; color: var(--rust); }
-    p.lead {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 36px;
-    }
-    .btn {
-      align-self: flex-start;
-      display: inline-block;
-      background: var(--ink);
-      color: var(--ivory);
-      text-decoration: none;
-      font-weight: 500;
-      padding: 14px 28px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: var(--rust); }
-    .services {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      margin-top: 48px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .services span::before {
-      content: "";
-      display: inline-block;
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-      margin-right: 9px;
-      vertical-align: middle;
-    }
-    footer { font-size: 0.85rem; color: var(--muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built by Kristy · Websites and funnels for local service businesses</title>
+<meta name="description" content="Mobile-first websites and one-page funnels for US local service businesses. Booking forms, security and care plans included. Funnels from $650.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Built by Kristy · Websites and funnels that book jobs">
+<meta property="og:description" content="Mobile-first websites and one-page funnels for US local service businesses. Funnels from $650.">
+<meta property="og:url" content="https://builtbykristy.com/">
+<meta property="og:image" content="https://builtbykristy.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
-<body>
-  <header>
-    <div class="logo">Built by <span>Kristy</span></div>
-  </header>
+<body class="v-c">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top"><span>builtby<em>kristy</em></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#about">About</a>
+      <a class="btn btn-primary nav-cta-m" href="https://calendly.com/builtbykristy/free-website-call" target="_blank" rel="noopener">Book a free call</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://calendly.com/builtbykristy/free-website-call" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <main>
-    <div class="tag">Portfolio launching soon</div>
-    <h1>Websites and automations that help you <em>book more clients</em>.</h1>
-    <p class="lead">I design websites, funnels and automated follow-up for coaches, service providers and online businesses, so leads don't slip through the cracks.</p>
-    <a class="btn" href="mailto:hello@builtbykristy.com">Get in touch</a>
-    <div class="services">
-      <span>Websites</span>
-      <span>Sales funnels</span>
-      <span>Booking systems</span>
-      <span>Email &amp; SMS automation</span>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      
+      <h1><span class="ln"><span>Built to book.</span></span> <span class="ln"><em>Built by Kristy.</em></span></h1>
+      <p class="lead">Fast, mobile-first websites and one-page funnels for US service businesses. Every site ships with a working booking form, SSL and a locked-down database.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="#work">See my work</a>
+        <a class="btn btn-ghost btn-lg" href="#pricing">View pricing</a>
+      </div>
+      <dl class="from"><div><dt>1-page funnel</dt><dd>$650</dd></div><div><dt>Multi-page</dt><dd>$1,500</dd></div><div><dt>Fully custom</dt><dd>$2,500</dd></div></dl>
     </div>
-  </main>
+    <div class="stage" aria-hidden="true">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
+            <div class="view"><img src="assets/work/coolhaven-d.jpg" alt="" class="on"><img src="assets/work/brightline-d.jpg" alt="" loading="lazy"><img src="assets/work/palmline-d.jpg" alt="" loading="lazy"><img src="assets/work/halden-d.jpg" alt="" loading="lazy"><img src="assets/work/culture-d.jpg" alt="" loading="lazy"></div></div>
+          <div class="phone-c"><div class="screen"><img src="assets/work/coolhaven-m.jpg" alt="" class="on"><img src="assets/work/brightline-m.jpg" alt="" loading="lazy"><img src="assets/work/palmline-m.jpg" alt="" loading="lazy"><img src="assets/work/halden-m.jpg" alt="" loading="lazy"><img src="assets/work/culture-m.jpg" alt="" loading="lazy"></div></div>
+          <div class="ping"><span class="ping-dot"></span><div><b>New booking request</b><small class="ping-text">Free estimate · tomorrow, 9–11 AM</small></div><time>now</time></div>
+          <p class="stage-cap">Now showing <b class="cap-name">Family HVAC contractor</b></p>
+        </div>
+  </div>
+</section>
 
-  <footer>© 2026 Built by Kristy</footer>
+<section class="points" aria-label="What you get">
+  <div class="wrap"><ul class="points-list">
+    <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Mobile first</strong><span>Built for customers calling from their phone</span></div></li><li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Booking built in</strong><span>Every request saved, nothing lost</span></div></li><li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Secure by default</strong><span>SSL, spam protection, locked database</span></div></li><li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Clear pricing</strong><span>Fixed quotes, funnels from $650</span></div></li>
+  </ul></div>
+</section>
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="section-head"><h2>Built for the businesses people call.</h2>
+    <p class="sub">Concept sites for Orlando HVAC and plumbing companies, plus a live ordering site for a small food business. Click any one to open it.</p></div>
+    <div class="filters" role="group" aria-label="Show work by category" hidden><button type="button" class="chip" data-cat="All" aria-pressed="true">All <span>5</span></button><button type="button" class="chip" data-cat="HVAC" aria-pressed="false">HVAC <span>3</span></button><button type="button" class="chip" data-cat="Plumbing" aria-pressed="false">Plumbing <span>1</span></button><button type="button" class="chip" data-cat="Food & retail" aria-pressed="false">Food & retail <span>1</span></button></div>
+    <div class="work-grid">
+      <a class="work-card w1" data-ping="Free estimate · tomorrow, 9–11 AM" data-cat="HVAC" href="https://builtbykristy.com/work/coolhaven-air/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/work/coolhaven-d.jpg" alt="Family HVAC contractor website concept, desktop view" loading="lazy" ><div class="shot-m"><img src="assets/work/coolhaven-m.jpg" alt="" loading="lazy" ></div></div>
+        <div class="work-body"><span class="tag">Concept</span><h3>Family HVAC contractor</h3><p class="kind">HVAC concept · Orlando, FL</p><p>Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.</p>
+        <span class="text-link">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="work-card w2" data-ping="AC repair · tonight, ASAP" data-cat="HVAC" href="https://builtbykristy.com/work/brightline-air/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/work/brightline-d.jpg" alt="24-hour AC repair website concept, desktop view" loading="lazy" ><div class="shot-m"><img src="assets/work/brightline-m.jpg" alt="" loading="lazy" ></div></div>
+        <div class="work-body"><span class="tag">Concept</span><h3>24-hour AC repair</h3><p class="kind">HVAC concept · Orlando, FL</p><p>Night-time hero for a round-the-clock AC company, built around one job: get the 2 AM caller to tap the phone number.</p>
+        <span class="text-link">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="work-card w3" data-ping="Service call · today, 3–5 PM" data-cat="HVAC" href="https://builtbykristy.com/work/palmline-air/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/work/palmline-d.jpg" alt="Downtown AC service website concept, desktop view" loading="lazy" ><div class="shot-m"><img src="assets/work/palmline-m.jpg" alt="" loading="lazy" ></div></div>
+        <div class="work-body"><span class="tag">Concept</span><h3>Downtown AC service</h3><p class="kind">HVAC concept · Orlando, FL</p><p>Clean, bright layout with the rating up top and a booking form that saves every request.</p>
+        <span class="text-link">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="work-card w4" data-ping="Burst pipe · tonight, ASAP" data-cat="Plumbing" href="https://builtbykristy.com/work/halden-plumbing/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/work/halden-d.jpg" alt="24/7 plumber website concept, desktop view" loading="lazy" ><div class="shot-m"><img src="assets/work/halden-m.jpg" alt="" loading="lazy" ></div></div>
+        <div class="work-body"><span class="tag">Concept</span><h3>24/7 plumber</h3><p class="kind">Plumbing concept · Orlando, FL</p><p>Round-the-clock plumber site that answers the 2 AM panic first: one big call button, then booking for the jobs that can wait.</p>
+        <span class="text-link">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="work-card w5" data-ping="Pre-order · 2 Greek yogurts, Friday" data-cat="Food & retail" href="https://builtbykristy.com/culture-co/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/work/culture-d.jpg" alt="Culture Co. website concept, desktop view" loading="lazy" ><div class="shot-m"><img src="assets/work/culture-m.jpg" alt="" loading="lazy" ></div></div>
+        <div class="work-body"><span class="tag">Live site</span><h3>Culture Co.</h3><p class="kind">Pre-order site · live business</p><p>A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.</p>
+        <span class="text-link">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head"><h2>Two ways to get more calls.</h2></div>
+    <div class="svc-grid">
+      <article class="svc"><h3>One-page funnels</h3>
+        <p>A single page built around one offer, like same-day repair or a free estimate. Perfect for ads, Google and seasonal promos.</p>
+        <ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One clear offer and call to action</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Booking form and tap-to-call</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ready in about 7 days</span></li></ul></article>
+      <article class="svc"><h3>Websites</h3>
+        <p>A full site that explains what you do, where you work and why people trust you, with a page for every service.</p>
+        <ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Service, about, reviews and contact pages</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Service-area or city pages</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built for Google and for phones</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head"><h2>Clear prices, no surprises.</h2>
+    <p class="sub">One-time build price, 50% to start and 50% at launch. Then pick a care plan, or take the site standalone at no extra cost.</p></div>
+    <div class="price-groups">
+      <div class="price-group"><h3>Funnels</h3><div class="price-row"><div><h4>1-page funnel</h4><p>One focused page that sells one offer, like same-day AC repair. Booking form and tap-to-call button built in.</p></div><div class="price-meta"><strong>$650</strong><span>About 7 days</span></div></div><div class="founding"><p class="founding-head"><strong>Founding client offer</strong><span>$350</span></p><p>For my first 3 clients: your 1-page funnel for $350 instead of $650, in exchange for an honest Google review and permission to share your site as a case study. Add-ons are priced separately.</p></div></div>
+      <div class="price-group"><h3>Websites</h3><div class="price-row"><div><h4>1-page website, standalone</h4><p>A simple one-page site, handed over to your own accounts with a how-to guide and 30 days of bug fixes. No monthly fee.</p></div><div class="price-meta"><strong>$650</strong><span>About 7 days</span></div></div><div class="price-row"><div><h4>Multi-page website</h4><p>Up to 5 pages: home, services, about, reviews and contact, plus privacy, terms and a 404 page.</p></div><div class="price-meta"><strong>$1,500</strong><span>2–3 weeks</span></div></div><div class="price-row"><div><h4>Fully custom website</h4><p>6–12 pages with a page for each service and city, a design made from scratch, and extras like quote calculators.</p></div><div class="price-meta"><strong>$2,500</strong><span>4–6 weeks</span></div></div></div>
+    </div>
+    <div class="included"><h3>Every build includes</h3><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mobile-first design</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Booking form saved to a private database</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SSL, the padlock in the browser</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Spam protection</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Basic SEO setup</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 rounds of changes</span></li></ul>
+      <p class="fine">You own your domain. It costs about $15–20 a year, paid at cost.</p></div>
+
+    <h3 class="sub-head">Care plans</h3>
+    <div class="plans">
+      <article class="plan">
+        <p class="plan-tag">Keep it running</p><h4>Basic</h4><p class="plan-price"><strong>$49</strong>/month</p>
+        <p class="who">For owners who just want the site to work.</p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hosting and SSL</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Security checks and backups</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uptime alerts</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30 min of edits a month</span></li></ul></article><article class="plan featured"><span class="badge">Most popular</span>
+        <p class="plan-tag">Keep it improving</p><h4>Growth</h4><p class="plan-price"><strong>$99</strong>/month</p>
+        <p class="who">For businesses running ads or seasonal offers.</p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Basic</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 hour of edits a month</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly report: visits and booking requests</span></li></ul></article><article class="plan">
+        <p class="plan-tag">Your web person</p><h4>Priority</h4><p class="plan-price"><strong>$179</strong>/month</p>
+        <p class="who">For busy businesses that change often.</p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Growth</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 hours of edits a month</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replies within 24 hours</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A new section or page every 3 months</span></li></ul></article>
+    </div>
+    <div class="standalone"><div><h4>No monthly plan? Go standalone</h4><p>I move your site into your own accounts, connect your domain and give you a how-to guide, with 30 days of bug fixes. Edits after that are $50 an hour.</p></div><p class="plan-price"><strong>Free</strong> handover with any build</p></div>
+
+    <h3 class="sub-head">Add-ons</h3>
+    <dl class="addons"><div><dt>Extra page <span>$150</span></dt><dd>One more page, like a new service or city.</dd></div><div><dt>Copywriting <span>$250</span></dt><dd>I write all the words, so you don’t have to.</dd></div><div><dt>Logo <span>$250</span></dt><dd>A simple, clean logo if you don’t have one.</dd></div><div><dt>Google Business Profile <span>$150</span></dt><dd>Set up or tidy your Google Maps listing so locals find you.</dd></div><div><dt>Calendar booking <span>$200</span></dt><dd>Customers pick an exact time slot instead of sending a request.</dd></div><div><dt>Blog setup <span>$300</span></dt><dd>A place for tips and news that helps Google find you.</dd></div><div><dt>Spanish version <span>from $400</span></dt><dd>The whole site in Spanish too.</dd></div><div><dt>Rush delivery <span>+30%</span></dt><dd>Done in about half the usual time.</dd></div></dl>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head"><h2>From first call to live site in four steps.</h2></div>
+    <ol class="steps"><li><span class="step-n">1</span><h3>Free call</h3><p>A 20-minute chat about your business, your customers and what the site needs to do.</p></li><li><span class="step-n">2</span><h3>Plan and design</h3><p>I map the pages and show you the design before any code is written.</p></li><li><span class="step-n">3</span><h3>Build and test</h3><p>I build it, connect the booking form and test it on phones, tablets and desktops.</p></li><li><span class="step-n">4</span><h3>Launch and care</h3><p>Your site goes live on your domain. Pick a care plan, or take it standalone.</p></li></ol>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo"><img src="assets/kristy.jpg" alt="Portrait of Kristy, founder of Built by Kristy" width="756" height="1344" loading="lazy"></figure>
+    <div class="about-copy"><h2>Hi, I’m Kristy.</h2>
+      <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
+      <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
+      <ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mobile-first, every time</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Security set up properly, not as an afterthought</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plain-English updates, no tech jargon</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap faq-grid">
+    <div class="section-head"><h2>Good to know.</h2></div>
+    <div class="faq-list"><details><summary>Do I own my website?</summary><p>Yes. The domain is in your name and the site and booking data are yours. If you ever leave, I hand everything over.</p></details><details><summary>What do I need to give you?</summary><p>Your logo if you have one, your services, hours, service area and a few photos. If you don’t have photos, I use quality stock images.</p></details><details><summary>Is hosting extra?</summary><p>Hosting is included in every care plan. With the standalone option, I set you up on free hosting in your own account.</p></details><details><summary>How do I see booking requests?</summary><p>Every request from the booking form is saved securely, and you can see them from a private, logged-in page.</p></details></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap cta-inner">
+    <div><h2>Ready for a website that books jobs?</h2><p>Tell me about your business. I reply within one business day with ideas and a fixed quote.</p></div>
+    <div class="cta-actions"><a class="btn btn-primary btn-lg" href="https://calendly.com/builtbykristy/free-website-call" target="_blank" rel="noopener">Book a free call</a>
+      <a class="cta-mail" href="mailto:hello@builtbykristy.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>hello@builtbykristy.com</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="logo" href="#top"><span>builtby<em>kristy</em></span></a><p>Websites and funnels for local service businesses.</p></div>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#about">About</a></nav>
+    <div><a href="mailto:hello@builtbykristy.com">hello@builtbykristy.com</a></div>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 Built by Kristy</span><a href="mailto:hello@builtbykristy.com">hello@builtbykristy.com</a></div>
+</footer>
+<script src="assets/menu.js" defer></script><script src="assets/filter.js" defer></script><script src="assets/motion.js" defer></script>
 </body>
 </html>
