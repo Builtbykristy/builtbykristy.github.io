@@ -16,13 +16,15 @@ const SITE = {
 // HVAC pieces are concepts with made-up names: Kring hasn't contacted those businesses yet,
 // so no real names; cards link to the renamed concept copies under /work/, never to the pitch demos.
 const WORK = [
-  { key: 'socra', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Family HVAC contractor', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/coolhaven-air/',
+  { key: 'coolhaven', ping: 'Free estimate · tomorrow, 9–11 AM', name: 'Family HVAC contractor', kind: 'HVAC concept · Orlando, FL', cat: 'HVAC', label: 'Concept', url: 'https://builtbykristy.com/work/coolhaven-air/',
     blurb: 'Warm, photo-led site for a family HVAC team. Service-area page instead of an address, free-estimate form up front.' },
-  { key: 'quickair', ping: 'AC repair · tonight, ASAP', name: '24-hour AC repair', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/brightline-air/',
+  { key: 'brightline', ping: 'AC repair · tonight, ASAP', name: '24-hour AC repair', kind: 'HVAC concept · Orlando, FL', cat: 'HVAC', label: 'Concept', url: 'https://builtbykristy.com/work/brightline-air/',
     blurb: 'Night-time hero for a round-the-clock AC company, built around one job: get the 2 AM caller to tap the phone number.' },
-  { key: 'baker', ping: 'Service call · today, 3–5 PM', name: 'Downtown AC service', kind: 'HVAC concept · Orlando, FL', label: 'Concept', url: 'https://builtbykristy.com/work/palmline-air/',
+  { key: 'palmline', ping: 'Service call · today, 3–5 PM', name: 'Downtown AC service', kind: 'HVAC concept · Orlando, FL', cat: 'HVAC', label: 'Concept', url: 'https://builtbykristy.com/work/palmline-air/',
     blurb: 'Clean, bright layout with the rating up top and a booking form that saves every request.' },
-  { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
+  { key: 'halden', ping: 'Burst pipe · tonight, ASAP', name: '24/7 plumber', kind: 'Plumbing concept · Orlando, FL', cat: 'Plumbing', label: 'Concept', url: 'https://builtbykristy.com/work/halden-plumbing/',
+    blurb: 'Round-the-clock plumber site that answers the 2 AM panic first: one big call button, then booking for the jobs that can wait.' },
+  { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', cat: 'Food & retail', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
 
@@ -194,10 +196,11 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="section work" id="work">
   <div class="wrap">
     <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
-    <p class="sub">Concept sites for Orlando HVAC companies, plus a live ordering site for a small food business. Click any one to open it.</p></div>
+    <p class="sub">Concept sites for Orlando HVAC and plumbing companies, plus a live ordering site for a small food business. Click any one to open it.</p></div>
+    <div class="filters" role="group" aria-label="Show work by category" hidden>${['All', ...new Set(WORK.map(w => w.cat))].map((c, n) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${n === 0}">${c} <span>${c === 'All' ? WORK.length : WORK.filter(w => w.cat === c).length}</span></button>`).join('')}</div>
     <div class="work-grid">
       ${WORK.map((w,i) => { const tag = w.url ? 'a' : 'article'; const attrs = w.url ? ` href="${w.url}" target="_blank" rel="noopener"` : '';
-        return `<${tag} class="work-card w${i+1}${w.url ? '' : ' is-concept'}" data-ping="${w.ping}"${attrs}>
+        return `<${tag} class="work-card w${i+1}${w.url ? '' : ' is-concept'}" data-ping="${w.ping}" data-cat="${w.cat}"${attrs}>
         <div class="shot">${img(w.key,'d',`${w.name} website concept, desktop view`)}<div class="shot-m">${img(w.key,'m','')}</div></div>
         <div class="work-body"><span class="tag">${w.label}</span><h3>${w.name}</h3><p class="kind">${w.kind}</p><p>${w.blurb}</p>
         ${w.url ? `<span class="text-link">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</span>` : `<span class="note">Full walkthrough on our call</span>`}</div></${tag}>`; }).join('')}
@@ -283,15 +286,33 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     <nav aria-label="Footer">${nav.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
     <div><a href="mailto:${SITE.email}">${SITE.email}</a></div>
   </div>
-  <div class="wrap foot-base"><span>© ${SITE.year} ${SITE.name}</span><span>Draft ${v.toUpperCase()}: ${s.title}</span></div>
+  <div class="wrap foot-base"><span>© ${SITE.year} ${SITE.name}</span>${PROD ? `<a href="mailto:${SITE.email}">${SITE.email}</a>` : `<span>Draft ${v.toUpperCase()}: ${s.title}</span>`}</div>
 </footer>
-<script src="../shared/menu.js" defer></script>${v==='c' ? '<script src="motion.js" defer></script>' : ''}
+<script src="../shared/menu.js" defer></script><script src="../shared/filter.js" defer></script>${v==='c' ? '<script src="motion.js" defer></script>' : ''}
 </body>
 </html>`;
 }
 
+let PROD = false;
 for (const v of Object.keys(V)) {
   fs.mkdirSync(path.join(__dirname, v), { recursive: true });
   fs.writeFileSync(path.join(__dirname, v, 'index.html'), page(v));
 }
 console.log('built a, b, c');
+
+// Production build of the chosen look (C) → dist/index.html + dist/assets/, ready for the site root.
+PROD = true;
+const dist = path.join(__dirname, 'dist'), assets = path.join(dist, 'assets');
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(path.join(assets, 'work'), { recursive: true });
+let html = page('c')
+  .replace(/<meta name="robots"[^>]*>(<!--[^>]*-->)?\n?/, '')
+  .replace(/\.\.\/shared\//g, 'assets/')
+  .replace('href="style.css"', 'href="assets/style.css"')
+  .replace('src="motion.js"', 'src="assets/motion.js"');
+fs.writeFileSync(path.join(dist, 'index.html'), html);
+for (const f of ['base.css', 'menu.js', 'filter.js', 'favicon.svg', 'kristy.jpg']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
+for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
+for (const w of WORK) for (const v of ['d', 'm']) fs.copyFileSync(path.join(__dirname, 'shared/work', `${w.key}-${v}.jpg`), path.join(assets, 'work', `${w.key}-${v}.jpg`));
+fs.copyFileSync(path.join(__dirname, 'shared', 'og.jpg'), path.join(dist, 'og.jpg'));
+console.log('built dist/');

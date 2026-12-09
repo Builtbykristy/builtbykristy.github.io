@@ -180,3 +180,9 @@ h1{font-size:clamp(40px,7.2vw,76px);line-height:1.03;letter-spacing:-.03em;margi
 .founding p:not(.founding-head){font-size:14px;color:var(--muted);margin-top:6px}
 .about-photo img{height:auto;aspect-ratio:4/4.6;object-position:center 18%}@media (max-width:767px){.about-photo img{aspect-ratio:1/1}}
 .site-footer a{display:inline-block;padding:6px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 28px}
+.filters[hidden],.work-card[hidden]{display:none}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip span{margin-left:4px;opacity:.7;font-size:13px}
+.chip:hover{color:var(--ink);border-color:var(--ghost-line)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

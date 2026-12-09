@@ -1,0 +1,54 @@
+// Draft C motion: hero stage cycles through real work and a booking lands; work shots unveil on scroll.
+// Content is visible without this script. Motion classes only apply when <html> has .motion.
+(function () {
+  var root = document.documentElement;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = [].slice.call(document.querySelectorAll('.work-card'));
+  var data = cards.map(function (c) { return { name: c.querySelector('h3').textContent, ping: c.dataset.ping }; });
+
+  // ---- hero stage ----
+  var stage = document.querySelector('.stage');
+  if (stage && data.length > 1) {
+    var sets = [stage.querySelectorAll('.view img'), stage.querySelectorAll('.screen img')];
+    var ping = stage.querySelector('.ping'), pingText = stage.querySelector('.ping-text'), cap = stage.querySelector('.cap-name');
+    var i = 0, timer = null, visible = true, DWELL = reduced ? 6000 : 4400;
+
+    function show(on) { ping.classList.toggle('show', on); }
+    function swap() {
+      var next = (i + 1) % data.length;
+      if (!sets[0][next].complete) { schedule(); return; }   // wait for the next screenshot
+      show(false);
+      sets.forEach(function (imgs) {
+        var oldImg = imgs[i], newImg = imgs[next];
+        newImg.classList.add('on', 'in');
+        setTimeout(function () { oldImg.classList.remove('on'); newImg.classList.remove('in'); }, 1000);
+      });
+      setTimeout(function () { pingText.textContent = data[next].ping; cap.textContent = data[next].name; }, 300);
+      setTimeout(function () { show(true); }, reduced ? 700 : 1100);
+      i = next;
+      schedule();
+    }
+    function schedule() { clearTimeout(timer); if (visible && !document.hidden) timer = setTimeout(swap, DWELL); }
+
+    setTimeout(function () { show(true); }, reduced ? 0 : 1300);
+    schedule();
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? schedule() : clearTimeout(timer); }).observe(stage);
+    document.addEventListener('visibilitychange', schedule);
+  }
+
+  // ---- work screenshots unveil once, as if the page is loading ----
+  if (root.classList.contains('motion') && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var c = e.target;
+        c.classList.add('seen');
+        requestAnimationFrame(function () { c.classList.remove('pending'); });
+        io.unobserve(c);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    cards.forEach(function (c, n) {
+      if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('pending'); c.querySelector('.shot').style.transitionDelay = (n % 2) * 90 + 'ms'; io.observe(c); }
+    });
+  }
+})();
