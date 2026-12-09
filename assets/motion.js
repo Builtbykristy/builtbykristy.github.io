@@ -3,8 +3,8 @@
 (function () {
   var root = document.documentElement;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = [].slice.call(document.querySelectorAll('.work-card'));
-  var data = cards.map(function (c) { return { name: c.querySelector('h3').textContent, ping: c.dataset.ping }; });
+  var cards = [].slice.call(document.querySelectorAll('.deck'));
+  var data = [].map.call(document.querySelectorAll('.deck-item'), function (c) { return { name: c.dataset.name, ping: c.dataset.ping }; });
 
   // ---- hero stage ----
   var stage = document.querySelector('.stage');
@@ -48,7 +48,7 @@
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     cards.forEach(function (c, n) {
-      if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('pending'); c.querySelector('.shot').style.transitionDelay = (n % 2) * 90 + 'ms'; io.observe(c); }
+      if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('pending'); c.querySelector('.deck-stack').style.transitionDelay = (n % 3) * 90 + 'ms'; io.observe(c); }
     });
   }
 })();
