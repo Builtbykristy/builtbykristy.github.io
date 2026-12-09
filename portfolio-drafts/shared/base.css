@@ -178,3 +178,4 @@ h1{font-size:clamp(40px,7.2vw,76px);line-height:1.03;letter-spacing:-.03em;margi
 .founding-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .founding-head strong{font-size:17px}.founding-head span{font-size:24px;font-weight:600;color:var(--accent-text)}
 .founding p:not(.founding-head){font-size:14px;color:var(--muted);margin-top:6px}
+.about-photo img{height:auto;aspect-ratio:4/4.6;object-position:center 18%}@media (max-width:767px){.about-photo img{aspect-ratio:1/1}}

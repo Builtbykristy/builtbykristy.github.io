@@ -7,7 +7,7 @@ const path = require('path');
 const SITE = {
   name: 'Built by Kristy',
   owner: 'Kristy',
-  email: 'hello@builtbykristy.com',          // TO CONFIRM with Kring
+  email: 'hello@builtbykristy.com',          // confirmed by Kring 2026-12-09
   bookingUrl: 'mailto:hello@builtbykristy.com?subject=Free%20website%20call', // swap for Calendly / Cal.com link
   url: 'https://builtbykristy.com',
   year: 2026,
@@ -244,7 +244,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo"><img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900&q=75&auto=format&fit=crop" alt="Laptop on a tidy desk with a notebook" loading="lazy"><figcaption>Swap in your own photo</figcaption></figure>
+    <figure class="about-photo"><img src="../shared/kristy.jpg" alt="Portrait of Kristy, founder of Built by Kristy" width="756" height="1344" loading="lazy"></figure>
     <div class="about-copy">${eb('About')}<h2>Hi, I’m ${SITE.owner}.</h2>
       <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
       <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
