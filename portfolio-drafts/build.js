@@ -259,7 +259,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo"><img src="../shared/kristy.jpg" alt="Portrait of Kristy, founder of Built by Kristy" width="756" height="1344" loading="lazy"></figure>
+    <figure class="about-photo cutout"><img src="../shared/kristy-cut.webp" alt="Portrait of Kristy, founder of Built by Kristy" width="756" height="940" loading="lazy"></figure>
     <div class="about-copy">${eb('About')}<h2>Hi, I’m ${SITE.owner}.</h2>
       <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
       <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
@@ -314,7 +314,7 @@ let html = page('c')
   .replace(/\.\.\/shared\//g, 'assets/')
   .replace('href="style.css"', 'href="assets/style.css"')
   .replace('src="motion.js"', 'src="assets/motion.js"');
-for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
+for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg', 'kristy-cut.webp']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
 for (const w of WORK) for (const v of ['d', 'm']) fs.copyFileSync(path.join(__dirname, 'shared/work', `${w.key}-${v}.jpg`), path.join(assets, 'work', `${w.key}-${v}.jpg`));
 // Cache-bust: each asset URL gets ?v=<content hash>, so a visitor never mixes new HTML with an old cached CSS/JS/image.

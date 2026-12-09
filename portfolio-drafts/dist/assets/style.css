@@ -97,3 +97,10 @@ h1 em{font-style:normal;color:var(--accent)}
 .motion .deck.pending .deck-stack{clip-path:inset(-40px -40px 100% -40px)}
 .motion .deck.seen .deck-stack{transition:clip-path 1s var(--out)}
 .deck{background:var(--card)}
+/* About: background-free cutout on an orange panel; shoulders run to the panel edges, head breaks out of the top */
+.about-photo.cutout{overflow:visible;border-radius:0;aspect-ratio:auto}
+.about-photo.cutout::before,.about-photo.cutout::after{content:"";position:absolute;inset:22% 0 0;border-radius:var(--radius)}
+.about-photo.cutout::before{background:radial-gradient(120% 90% at 50% 100%,#F26B2A 0%,#C9501C 55%,#7A2E10 100%)}
+.about-photo.cutout::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px);pointer-events:none}
+.about-photo.cutout img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:756/940;object-fit:contain;filter:none;border-radius:0 0 var(--radius) var(--radius)}
+@media (max-width:767px){.about-photo.cutout{max-width:420px;margin-inline:auto}.about-photo.cutout img{aspect-ratio:756/940}}
