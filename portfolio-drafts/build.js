@@ -8,7 +8,7 @@ const SITE = {
   name: 'Built by Kristy',
   owner: 'Kristy',
   email: 'hello@builtbykristy.com',          // confirmed by Kring 2026-12-09
-  bookingUrl: 'mailto:hello@builtbykristy.com?subject=Free%20website%20call', // swap for Calendly / Cal.com link
+  bookingUrl: 'https://calendly.com/kristyguyadelapena/30min', // Kring's Calendly (2026-12-09); may change to a cleaner URL
   url: 'https://builtbykristy.com',
   year: 2026,
 };
@@ -140,6 +140,14 @@ function page(v) {
 <meta name="robots" content="noindex, nofollow"><!-- draft: remove when it replaces the homepage -->
 <title>${SITE.name} · Websites and funnels for local service businesses</title>
 <meta name="description" content="Mobile-first websites and one-page funnels for US local service businesses. Booking forms, security and care plans included. Funnels from $650.">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${SITE.name} · Websites and funnels that book jobs">
+<meta property="og:description" content="Mobile-first websites and one-page funnels for US local service businesses. Funnels from $650.">
+<meta property="og:url" content="${SITE.url}/">
+<meta property="og:image" content="${SITE.url}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141210">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${s.fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
@@ -153,9 +161,9 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     <a class="logo" href="#top">${s.logo}</a>
     <nav class="nav" id="nav" aria-label="Main">
       ${nav.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}
-      <a class="btn btn-primary nav-cta-m" href="${SITE.bookingUrl}">Book a free call</a>
+      <a class="btn btn-primary nav-cta-m" href="${SITE.bookingUrl}" target="_blank" rel="noopener">Book a free call</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="${SITE.bookingUrl}">Book a call</a>
+    <a class="btn btn-primary nav-cta" href="${SITE.bookingUrl}" target="_blank" rel="noopener">Book a call</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">${ico.menu}</button>
   </div>
 </header>
@@ -263,7 +271,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="cta" id="contact">
   <div class="wrap cta-inner">
     <div><h2>Ready for a website that books jobs?</h2><p>Tell me about your business. I reply within one business day with ideas and a fixed quote.</p></div>
-    <div class="cta-actions"><a class="btn btn-primary btn-lg" href="${SITE.bookingUrl}">Book a free call</a>
+    <div class="cta-actions"><a class="btn btn-primary btn-lg" href="${SITE.bookingUrl}" target="_blank" rel="noopener">Book a free call</a>
       <a class="cta-mail" href="mailto:${SITE.email}">${ico.mail}${SITE.email}</a></div>
   </div>
 </section>
