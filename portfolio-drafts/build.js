@@ -8,7 +8,7 @@ const SITE = {
   name: 'Built by Kristy',
   owner: 'Kristy',
   email: 'hello@builtbykristy.com',          // confirmed by Kring 2026-12-09
-  bookingUrl: 'https://calendly.com/kristyguyadelapena/30min', // Kring's Calendly (2026-12-09); may change to a cleaner URL
+  bookingUrl: 'https://calendly.com/builtbykristy/free-website-call', // Kring's Calendly (2026-12-09)
   url: 'https://builtbykristy.com',
   year: 2026,
 };
