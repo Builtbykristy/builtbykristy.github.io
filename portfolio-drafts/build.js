@@ -270,7 +270,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo cutout"><img src="../shared/kristy-cut.webp" alt="Portrait of Kristy, founder of Built by Kristy" width="756" height="940" loading="lazy"></figure>
+    <figure class="about-photo cutout"><img src="../shared/kristy-cut.webp" alt="Portrait of Kristy, founder of Built by Kristy" width="600" height="746" decoding="async" onload="this.classList.add('ok')"></figure>
     <div class="about-copy">${eb('About')}<h2>Hi, I’m ${SITE.owner}.</h2>
       <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
       <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
