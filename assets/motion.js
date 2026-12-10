@@ -13,10 +13,12 @@
     var ping = stage.querySelector('.ping'), pingText = stage.querySelector('.ping-text'), cap = stage.querySelector('.cap-name');
     var i = 0, timer = null, visible = true, DWELL = reduced ? 6000 : 4400;
 
+    function load(n) { sets.forEach(function (imgs) { var im = imgs[n]; if (im && im.dataset.src && !im.getAttribute('src')) im.src = im.dataset.src; }); }
     function show(on) { ping.classList.toggle('show', on); }
     function swap() {
       var next = (i + 1) % data.length;
-      if (!sets[0][next].complete) { schedule(); return; }   // wait for the next screenshot
+      load(next); load((next + 1) % data.length);             // fetch only the shot coming up, not all of them at once
+      if (!sets[0][next].getAttribute('src') || !sets[0][next].complete || !sets[1][next].complete) { schedule(); return; }
       show(false);
       sets.forEach(function (imgs) {
         var oldImg = imgs[i], newImg = imgs[next];
@@ -31,6 +33,7 @@
     function schedule() { clearTimeout(timer); if (visible && !document.hidden) timer = setTimeout(swap, DWELL); }
 
     setTimeout(function () { show(true); }, reduced ? 0 : 1300);
+    addEventListener('load', function () { load(1); });       // after the page has loaded, line up the second shot
     schedule();
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? schedule() : clearTimeout(timer); }).observe(stage);
     document.addEventListener('visibilitychange', schedule);
