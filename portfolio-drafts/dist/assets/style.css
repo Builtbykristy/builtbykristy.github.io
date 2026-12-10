@@ -104,3 +104,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .about-photo.cutout::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px);pointer-events:none}
 .about-photo.cutout img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:756/940;object-fit:contain;filter:none;border-radius:0 0 var(--radius) var(--radius)}
 @media (max-width:767px){.about-photo.cutout{max-width:420px;margin-inline:auto}.about-photo.cutout img{aspect-ratio:756/940}}
+
+/* About photo: a 0.6 KB blurred preview shows instantly; the real cutout replaces it when loaded */
+.about-photo.cutout img:not(.ok){background:url(data:image/webp;base64,UklGRjoCAABXRUJQVlA4WAoAAAAQAAAAFwAAHQAAQUxQSCsBAAABkLNtmyHZ+t+qWh3btm1bP8AIbWYn8jmhHZ3QSk/k0DZCG91V7xv0dPVExAQg1yFrnEXhOrO2bB0MwEYZg7WvJP2+dqwDbIRxOCX5NJH0YQBsnsMm/Q+S6P/rbQtjS1nT6ZenSie6gByHk0qVy1ST4TIWPf8F5inlFdhMBfYqVWTQj3awAEzVE4UYploABzgMY1B0on2oyOxXGud12xhYNP+oEEd9awPrMCUlCwRNh3OY/rxQqtWZoa9DsYPGGVRdlS90BRYG5wsFfWoBg4Y7P4sFyHmw6LPuO4voz+JKiy4X5RVLkn5bXeeW/PaBESQZ9Hm2ab5HDGQcg7Y7jL7jRbIUc1/C1Kk76KE8KTFWcGiy62sILBocxn2QWEYs80pYzqFBnmU9rYTlBQBWUDgg6AAAAPAFAJ0BKhgAHgA+7WKnTqmlIyIwGAwBMB2JbAC2yYxEbfaSYqZY2lGzv3Ibsjj3mSARzlyHa5AAAP7yrwzMw966ohUDKnj/VbXTtKCzo8+cCJEp9J65iiuTtweaSuRSRsch34YvedoLZCl0L2Jq3JfLLTaNjTgwAeR3CsuAQ85mCmrf1kf7H17NA95vM+rWw1C+g33slgmGpIvD07lWFF4kwYT5A9GTuzVXd41w/II5wVXMHtClmX9+WsKTHI6xZtWdke/Mdal89Zo0v25T/drpBcRbCpop07BSOtPGFXn7cxOgAynQgAA=) center/100% 100% no-repeat;filter:blur(6px)}
+.about-photo.cutout img{transition:filter .4s}
+.about-photo.cutout img:not([src]),.about-photo.cutout img{aspect-ratio:600/746}
