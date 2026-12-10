@@ -24,6 +24,10 @@ const WORK = [
     blurb: 'Clean, bright layout with the rating up top and a booking form that saves every request.' },
   { key: 'halden', ping: 'Burst pipe · tonight, ASAP', name: '24/7 plumber', kind: 'Plumbing concept · Orlando, FL', cat: 'Plumbing', label: 'Concept', url: 'https://builtbykristy.com/work/halden-plumbing/',
     blurb: 'Round-the-clock plumber site that answers the 2 AM panic first: one big call button, then booking for the jobs that can wait.' },
+  { key: 'marlowe', ping: 'Water heater · Thursday, 1–3 PM', name: 'Family-run plumber', kind: 'Plumbing concept · Orlando, FL', cat: 'Plumbing', label: 'Concept', url: 'https://builtbykristy.com/work/marlowe-sons-plumbing/',
+    blurb: 'Warm, photo-led site for a family plumbing team: a clear price before work starts and a request form for the jobs that can wait.' },
+  { key: 'tidewell', ping: 'Burst pipe · 1 AM, ASAP', name: 'Emergency plumber', kind: 'Plumbing concept · Orlando, FL', cat: 'Plumbing', label: 'Concept', url: 'https://builtbykristy.com/work/tidewell-plumbing/',
+    blurb: 'Bold, after-dark layout for a round-the-clock plumber: pick the problem, then book or call in one tap.' },
   { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', cat: 'Food & retail', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
@@ -57,13 +61,13 @@ const PLANS = [
 const STANDALONE = { name: 'No monthly plan? Go standalone', price: 'Free', per: 'handover with any build',
   desc: 'I move your site into your own accounts, connect your domain and give you a how-to guide, with 30 days of bug fixes. Edits after that are $50 an hour.' };
 const ADDONS = [
-  ['Extra page', '$150', 'One more page, like a new service or city.'],
-  ['Copywriting', '$250', 'I write all the words, so you don’t have to.'],
-  ['Logo', '$250', 'A simple, clean logo if you don’t have one.'],
-  ['Google Business Profile', '$150', 'Set up or tidy your Google Maps listing so locals find you.'],
-  ['Calendar booking', '$200', 'Customers pick an exact time slot instead of sending a request.'],
-  ['Blog setup', '$300', 'A place for tips and news that helps Google find you.'],
-  ['Spanish version', 'from $400', 'The whole site in Spanish too.'],
+  ['Extra page', '$100', 'One more page, like a new service or city.'],
+  ['Copywriting', '$150', 'I write all the words, so you don’t have to.'],
+  ['Logo', '$150', 'A simple, clean logo if you don’t have one.'],
+  ['Google Business Profile', '$100', 'Set up or tidy your Google Maps listing so locals find you.'],
+  ['Calendar booking', '$125', 'Customers pick an exact time slot instead of sending a request.'],
+  ['Blog setup', '$200', 'A place for tips and news that helps Google find you.'],
+  ['Spanish version', 'from $250', 'The whole site in Spanish too.'],
   ['Rush delivery', '+30%', 'Done in about half the usual time.'],
 ];
 const STEPS = [
