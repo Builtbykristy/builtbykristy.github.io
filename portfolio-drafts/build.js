@@ -28,6 +28,12 @@ const WORK = [
     blurb: 'Warm, photo-led site for a family plumbing team: a clear price before work starts and a request form for the jobs that can wait.' },
   { key: 'tidewell', ping: 'Burst pipe · 1 AM, ASAP', name: 'Emergency plumber', kind: 'Plumbing concept · Orlando, FL', cat: 'Plumbing', label: 'Concept', url: 'https://builtbykristy.com/work/tidewell-plumbing/',
     blurb: 'Bold, after-dark layout for a round-the-clock plumber: pick the problem, then book or call in one tap.' },
+  { key: 'willowbrook', ping: 'New patient check-up · Monday, 9 AM', name: 'Family dental practice', kind: 'Dental concept · Orlando, FL', cat: 'Clinics', label: 'Concept', url: 'https://builtbykristy.com/work/willowbrook-family-dental/',
+    blurb: 'Warm, photo-led site for a family dentist: a new-patient welcome offer up top and a simple request form that asks only what the front desk needs.' },
+  { key: 'alder', ping: 'First visit · Thursday, 6 PM', name: 'Chiropractic clinic', kind: 'Chiropractic concept · Orlando, FL', cat: 'Clinics', label: 'Concept', url: 'https://builtbykristy.com/work/alder-chiropractic/',
+    blurb: 'Calm, editorial site for a chiropractor that explains the first visit step by step, with evening and Saturday booking front and centre.' },
+  { key: 'maren', ping: 'Free consultation · Saturday, 2 PM', name: 'Med spa', kind: 'Med spa concept · Orlando, FL', cat: 'Clinics', label: 'Concept', url: 'https://builtbykristy.com/work/maren-aesthetics/',
+    blurb: 'Soft, airy site for a small med spa: a free consultation as the first step and clear answers to the questions people are shy to ask.' },
   { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', cat: 'Food & retail', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
 ];
@@ -127,8 +133,8 @@ const V = {
        lead: 'Fast, mobile-first websites for US service businesses. Every site comes with a working booking form and SSL, and your leads stay private.',
        heroVisual: () => `<div class="stage" aria-hidden="true">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
-            <div class="view">${WORK.map((w,i) => `<img src="../shared/work/${w.key}-d.jpg" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div>
-          <div class="phone-c"><div class="screen">${WORK.map((w,i) => `<img src="../shared/work/${w.key}-m.jpg" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div>
+            <div class="view">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-d.jpg" alt="">` : `<img src="../shared/work/${w.key}-d.jpg" alt="" class="on">`)).join('')}</div></div>
+          <div class="phone-c"><div class="screen">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-m.jpg" alt="">` : `<img src="../shared/work/${w.key}-m.jpg" alt="" class="on">`)).join('')}</div></div>
           <div class="ping"><span class="ping-dot"></span><div><b>New booking request</b><small class="ping-text">${WORK[0].ping}</small></div><time>now</time></div>
           <p class="stage-cap">Now showing <b class="cap-name">${WORK[0].name}</b></p>
         </div>` },
@@ -200,7 +206,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="section work" id="work">
   <div class="wrap">
     <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
-    <p class="sub">Concept sites for Orlando HVAC and plumbing companies, plus a live ordering site for a small food business. Tap through each stack, then open any site.</p></div>
+    <p class="sub">Concept sites for Orlando HVAC, plumbing and clinic businesses, plus a live ordering site for a small food business. Tap through each stack, then open any site.</p></div>
     <div class="decks">
       ${[...new Set(WORK.map(w => w.cat))].map(cat => { const items = WORK.filter(w => w.cat === cat), n = items.length;
         return `<section class="deck" data-count="${n}" aria-label="${cat} work">
