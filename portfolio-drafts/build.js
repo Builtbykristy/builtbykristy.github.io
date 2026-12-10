@@ -102,7 +102,8 @@ const ico = {
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
 };
-const img = (k, v, alt, extra = '') => `<img src="../shared/work/${k}-${v}.jpg" alt="${alt}" loading="lazy" ${extra}>`;
+// Light webp copies made by make-thumbs.py: stacks use the 720px desktop shot, phones the 400px one.
+const img = (k, v, alt, extra = '') => `<img src="../shared/work/${k}-${v === 'd' ? 'd-sm' : 'm'}.webp" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
 const list = (a, cls = 'checks') => `<ul class="${cls}">${a.map(t => `<li>${ico.check}<span>${t}</span></li>`).join('')}</ul>`;
 const priceRow = r => `<div class="price-row"><div><h4>${r.name}</h4><p>${r.desc}</p></div><div class="price-meta"><strong>${r.price}</strong><span>${r.time}</span></div></div>`;
 
@@ -133,8 +134,8 @@ const V = {
        lead: 'Fast, mobile-first websites for US service businesses. Every site comes with a working booking form and SSL, and your leads stay private.',
        heroVisual: () => `<div class="stage" aria-hidden="true">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
-            <div class="view">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-d.jpg" alt="">` : `<img src="../shared/work/${w.key}-d.jpg" alt="" class="on">`)).join('')}</div></div>
-          <div class="phone-c"><div class="screen">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-m.jpg" alt="">` : `<img src="../shared/work/${w.key}-m.jpg" alt="" class="on">`)).join('')}</div></div>
+            <div class="view">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-d.webp" alt="">` : `<img src="../shared/work/${w.key}-d.webp" alt="" class="on">`)).join('')}</div></div>
+          <div class="phone-c"><div class="screen">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-m.webp" alt="">` : `<img src="../shared/work/${w.key}-m.webp" alt="" class="on">`)).join('')}</div></div>
           <div class="ping"><span class="ping-dot"></span><div><b>New booking request</b><small class="ping-text">${WORK[0].ping}</small></div><time>now</time></div>
           <p class="stage-cap">Now showing <b class="cap-name">${WORK[0].name}</b></p>
         </div>` },
@@ -326,7 +327,11 @@ let html = page('c')
   .replace('src="motion.js"', 'src="assets/motion.js"');
 for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg', 'kristy-cut.webp']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
-for (const w of WORK) for (const v of ['d', 'm']) fs.copyFileSync(path.join(__dirname, 'shared/work', `${w.key}-${v}.jpg`), path.join(assets, 'work', `${w.key}-${v}.jpg`));
+for (const w of WORK) for (const v of ['d', 'd-sm', 'm']) {
+  const f = path.join(__dirname, 'shared/work', `${w.key}-${v}.webp`);
+  if (!fs.existsSync(f)) throw new Error(`Missing ${w.key}-${v}.webp: run python portfolio-drafts/make-thumbs.py`);
+  fs.copyFileSync(f, path.join(assets, 'work', `${w.key}-${v}.webp`));
+}
 // Cache-bust: each asset URL gets ?v=<content hash>, so a visitor never mixes new HTML with an old cached CSS/JS/image.
 const crypto = require('crypto');
 html = html.replace(/(["(])(assets\/[^"')?\s]+)/g, (m, q, p) => {
