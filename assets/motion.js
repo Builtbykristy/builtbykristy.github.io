@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards = [].slice.call(document.querySelectorAll('.deck'));
-  var data = [].map.call(document.querySelectorAll('.deck-item'), function (c) { return { name: c.dataset.name, ping: c.dataset.ping }; });
+  var data = [].map.call(document.querySelectorAll('.deck-item:not([data-no-hero])'), function (c) { return { name: c.dataset.name, ping: c.dataset.ping }; });
 
   // ---- hero stage ----
   var stage = document.querySelector('.stage');
