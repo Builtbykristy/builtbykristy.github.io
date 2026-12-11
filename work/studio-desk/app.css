@@ -196,8 +196,8 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* how-to */
 .how{display:grid;gap:12px}
 .how ol{counter-reset:s;display:grid;gap:10px}
-.how li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px}
-.how li::before{content:counter(s);font:600 13px/28px var(--mono);text-align:center;height:28px;border-radius:8px;background:var(--accent);color:var(--btn-ink)}
+.how li{counter-increment:s;position:relative;padding:3px 0 0 40px;min-height:28px;font-size:15px}
+.how li::before{position:absolute;left:0;top:0;width:28px;content:counter(s);font:600 13px/28px var(--mono);text-align:center;height:28px;border-radius:8px;background:var(--accent);color:var(--btn-ink)}
 code{font-family:var(--mono);font-size:13px;background:var(--card2);padding:1px 6px;border-radius:5px}
 
 /* traffic */
