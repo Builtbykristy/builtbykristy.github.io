@@ -15,7 +15,10 @@
       [].forEach.call(items, function (it, i) { it.hidden = i !== active; });
       if (pos) pos.textContent = (active + 1) + ' / ' + n;
     }
-    function go(d) { active = (active + d + n) % n; render(); }
+    function fill() { [].forEach.call(deck.querySelectorAll('img[data-src]'), function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); }); }
+    function go(d) { fill(); active = (active + d + n) % n; render(); }
+    // back sheets wait until the page has finished loading, then fetch quietly
+    if (document.readyState === 'complete') fill(); else addEventListener('load', function () { setTimeout(fill, 200); });
     deck.classList.add('js');
     if (nav) {
       nav.hidden = false;
