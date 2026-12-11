@@ -103,7 +103,8 @@ const ico = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
 };
 // Light webp copies made by make-thumbs.py: stacks use the 720px desktop shot, phones the 400px one.
-const img = (k, v, alt, extra = '') => `<img src="../shared/work/${k}-${v === 'd' ? 'd-sm' : 'm'}.webp" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
+// Back sheets (later = true) get data-src: decks.js fetches them after the page has loaded, so first paint only pays for the front sheet.
+const img = (k, v, alt, later = false) => `<img ${later ? 'data-src' : 'src'}="../shared/work/${k}-${v === 'd' ? 'd-sm' : 'm-sm'}.webp" alt="${alt}"${later ? '' : ' loading="lazy"'} decoding="async">`;
 const list = (a, cls = 'checks') => `<ul class="${cls}">${a.map(t => `<li>${ico.check}<span>${t}</span></li>`).join('')}</ul>`;
 const priceRow = r => `<div class="price-row"><div><h4>${r.name}</h4><p>${r.desc}</p></div><div class="price-meta"><strong>${r.price}</strong><span>${r.time}</span></div></div>`;
 
@@ -213,7 +214,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
         return `<section class="deck" data-count="${n}" aria-label="${cat} work">
         <header class="deck-head"><h3>${cat}</h3><span class="count">${n} ${n === 1 ? 'site' : 'sites'}</span></header>
         <div class="deck-stack">${items.map((w, i) => `<a class="sheet" data-pos="${i}" href="${w.url}" target="_blank" rel="noopener"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
-          ${img(w.key, 'd', i ? '' : `${w.name} website, desktop view`)}<span class="sheet-m">${img(w.key, 'm', '')}</span></a>`).join('')}</div>
+          ${img(w.key, 'd', i ? '' : `${w.name} website, desktop view`, i > 0)}<span class="sheet-m">${img(w.key, 'm', '', i > 0)}</span></a>`).join('')}</div>
         ${items.map((w, i) => `<div class="deck-item" data-i="${i}" data-name="${w.name}" data-ping="${w.ping}">
           <span class="tag">${w.label}</span><h4>${w.name}</h4><p class="kind">${w.kind}</p><p class="blurb">${w.blurb}</p>
           <a class="text-link" href="${w.url}" target="_blank" rel="noopener">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</a></div>`).join('')}
@@ -270,7 +271,7 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo cutout"><img src="../shared/kristy-cut.webp" alt="Portrait of Kristy, founder of Built by Kristy" width="600" height="746" decoding="async" onload="this.classList.add('ok')"></figure>
+    <figure class="about-photo cutout"><img src="../shared/kristy-cut.webp" alt="Portrait of Kristy, founder of Built by Kristy" width="600" height="746" loading="lazy" decoding="async" onload="this.classList.add('ok')"></figure>
     <div class="about-copy">${eb('About')}<h2>Hi, I’m ${SITE.owner}.</h2>
       <p>I build websites for the businesses people call when something breaks: AC companies, plumbers and the local pros who keep a town running. Most of your customers find you on their phone, in a hurry, so I design for that first.</p>
       <p>You work with me directly, from the first call to launch day and after. No account managers, no templates, and no surprise invoices.</p>
@@ -324,10 +325,16 @@ let html = page('c')
   .replace(/<meta name="robots"[^>]*>(<!--[^>]*-->)?\n?/, '')
   .replace(/\.\.\/shared\//g, 'assets/')
   .replace('href="style.css"', 'href="assets/style.css"')
-  .replace('src="motion.js"', 'src="assets/motion.js"');
+  .replace('src="motion.js"', 'src="assets/motion.js"')
+  // Self-hosted Geist (latin, variable): no trip to Google's two font servers, and the files start downloading with the HTML.
+  .replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">.*\n<link href="https:\/\/fonts\.googleapis\.com[^>]*>/,
+    `<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist-mono.woff2) format('woff2')}</style>`)
+  // the first hero screenshot is what visitors see first: fetch it ahead of everything else
+  .replace('alt="" class="on">', 'alt="" class="on" fetchpriority="high">');
 for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg', 'kristy-cut.webp']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
-for (const w of WORK) for (const v of ['d', 'd-sm', 'm']) {
+for (const w of WORK) for (const v of ['d', 'd-sm', 'm', 'm-sm']) {
   const f = path.join(__dirname, 'shared/work', `${w.key}-${v}.webp`);
   if (!fs.existsSync(f)) throw new Error(`Missing ${w.key}-${v}.webp: run python portfolio-drafts/make-thumbs.py`);
   fs.copyFileSync(f, path.join(assets, 'work', `${w.key}-${v}.webp`));
@@ -340,4 +347,6 @@ html = html.replace(/(["(])(assets\/[^"')?\s]+)/g, (m, q, p) => {
 });
 fs.writeFileSync(path.join(dist, 'index.html'), html);
 fs.copyFileSync(path.join(__dirname, 'shared', 'og.jpg'), path.join(dist, 'og.jpg'));
+fs.mkdirSync(path.join(assets, 'fonts'), { recursive: true });
+for (const f of ['geist.woff2', 'geist-mono.woff2']) fs.copyFileSync(path.join(__dirname, 'shared/fonts', f), path.join(assets, 'fonts', f));
 console.log('built dist/');
