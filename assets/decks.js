@@ -10,7 +10,7 @@
         s.dataset.pos = p;
         s.tabIndex = front ? 0 : -1;
         if (front) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-        var im = s.querySelector('img'); if (im) im.alt = front ? items[i].dataset.name + ' website, desktop view' : '';
+        var im = s.querySelector('img'); if (im) im.alt = front ? (items[i].dataset.alt || items[i].dataset.name + ' website, desktop view') : '';
       });
       [].forEach.call(items, function (it, i) { it.hidden = i !== active; });
       if (pos) pos.textContent = (active + 1) + ' / ' + n;
