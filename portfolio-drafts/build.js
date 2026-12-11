@@ -36,6 +36,11 @@ const WORK = [
     blurb: 'Soft, airy site for a small med spa: a free consultation as the first step and clear answers to the questions people are shy to ask.' },
   { key: 'culture', ping: 'Pre-order · 2 Greek yogurts, Friday', name: 'Culture Co.', kind: 'Pre-order site · live business', cat: 'Food & retail', label: 'Live site', url: 'https://builtbykristy.com/culture-co/',
     blurb: 'A real, working ordering site: menu, pre-orders, order tracking and a private desk to publish stock each week.' },
+  // Web apps: demo copies with made-up data, no sign-in. Not in the hero stage (app: true).
+  { key: 'studiodesk', app: true, name: 'Studio Desk', alt: 'Studio Desk client dashboard, desktop view', kind: 'Client dashboard · private web app', cat: 'Web apps', label: 'Web app', url: 'https://builtbykristy.com/work/studio-desk/',
+    blurb: 'One screen for clients, projects, payments, contracts and site traffic. The real one reads a Google Sheet after sign-in; this demo runs on made-up data.' },
+  { key: 'culturedesk', app: true, name: 'Culture Co. Desk', alt: 'Culture Co. Desk shop dashboard, desktop view', kind: 'Shop dashboard · live business', cat: 'Web apps', label: 'Web app', url: 'https://builtbykristy.com/work/culture-co-desk/',
+    blurb: 'The private desk behind Culture Co.: batches, pre-orders, online orders, who still owes and monthly profit. Demo copy with made-up orders.' },
 ];
 
 const FUNNELS = [   // one-page sites (a "funnel" or landing page to those who know the term)
@@ -66,6 +71,8 @@ const PLANS = [
 ];
 const STANDALONE = { name: 'No monthly plan? Go standalone', price: 'Free', per: 'handover with any build',
   desc: 'I move your site into your own accounts, connect your domain and give you a how-to guide, with 30 days of bug fixes. Edits after that are $50 an hour.' };
+// The hero stage cycles websites only.
+const HERO = WORK.filter(w => !w.app);
 const ADDONS = [
   ['Extra page', '$100', 'One more page, like a new service or city.'],
   ['Copywriting', '$150', 'I write all the words, so you don’t have to.'],
@@ -135,8 +142,8 @@ const V = {
        lead: 'Fast, mobile-first websites for US service businesses. Every site comes with a working booking form and SSL, and your leads stay private.',
        heroVisual: () => `<div class="stage" aria-hidden="true">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">builtbykristy.com/work</span></div>
-            <div class="view">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-d.webp" alt="">` : `<img src="../shared/work/${w.key}-d.webp" alt="" class="on">`)).join('')}</div></div>
-          <div class="phone-c"><div class="screen">${WORK.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-m.webp" alt="">` : `<img src="../shared/work/${w.key}-m.webp" alt="" class="on">`)).join('')}</div></div>
+            <div class="view">${HERO.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-d.webp" alt="">` : `<img src="../shared/work/${w.key}-d.webp" alt="" class="on">`)).join('')}</div></div>
+          <div class="phone-c"><div class="screen">${HERO.map((w,i) => (i ? `<img data-src="../shared/work/${w.key}-m.webp" alt="">` : `<img src="../shared/work/${w.key}-m.webp" alt="" class="on">`)).join('')}</div></div>
           <div class="ping"><span class="ping-dot"></span><div><b>New booking request</b><small class="ping-text">${WORK[0].ping}</small></div><time>now</time></div>
           <p class="stage-cap">Now showing <b class="cap-name">${WORK[0].name}</b></p>
         </div>` },
@@ -208,17 +215,17 @@ ${v==='c' ? "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 <section class="section work" id="work">
   <div class="wrap">
     <div class="section-head">${eb('Recent work')}<h2>Built for the businesses people call.</h2>
-    <p class="sub">Concept sites for Orlando HVAC, plumbing and clinic businesses, plus a live ordering site for a small food business. Tap through each stack, then open any site.</p></div>
+    <p class="sub">Concept sites for Orlando HVAC, plumbing and clinic businesses, a live ordering site for a small food business, and the private dashboards that run behind the scenes. Tap through each stack, then open any one.</p></div>
     <div class="decks">
       ${[...new Set(WORK.map(w => w.cat))].map(cat => { const items = WORK.filter(w => w.cat === cat), n = items.length;
         return `<section class="deck" data-count="${n}" aria-label="${cat} work">
-        <header class="deck-head"><h3>${cat}</h3><span class="count">${n} ${n === 1 ? 'site' : 'sites'}</span></header>
+        <header class="deck-head"><h3>${cat}</h3><span class="count">${n} ${items[0].app ? (n === 1 ? 'dashboard' : 'dashboards') : (n === 1 ? 'site' : 'sites')}</span></header>
         <div class="deck-stack">${items.map((w, i) => `<a class="sheet" data-pos="${i}" href="${w.url}" target="_blank" rel="noopener"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
-          ${img(w.key, 'd', i ? '' : `${w.name} website, desktop view`, i > 0)}<span class="sheet-m">${img(w.key, 'm', '', i > 0)}</span></a>`).join('')}</div>
-        ${items.map((w, i) => `<div class="deck-item" data-i="${i}" data-name="${w.name}" data-ping="${w.ping}">
+          ${img(w.key, 'd', i ? '' : (w.alt || `${w.name} website, desktop view`), i > 0)}<span class="sheet-m">${img(w.key, 'm', '', i > 0)}</span></a>`).join('')}</div>
+        ${items.map((w, i) => `<div class="deck-item" data-i="${i}" data-name="${w.name}"${w.alt ? ` data-alt="${w.alt}"` : ''}${w.app ? ' data-no-hero' : ` data-ping="${w.ping}"`}>
           <span class="tag">${w.label}</span><h4>${w.name}</h4><p class="kind">${w.kind}</p><p class="blurb">${w.blurb}</p>
-          <a class="text-link" href="${w.url}" target="_blank" rel="noopener">${w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</a></div>`).join('')}
-        ${n > 1 ? `<div class="deck-nav" hidden><button type="button" class="deck-btn" data-dir="-1" aria-label="Previous ${cat} site">${ico.arrow}</button><span class="pos" aria-live="polite">1 / ${n}</span><button type="button" class="deck-btn" data-dir="1" aria-label="Next ${cat} site">${ico.arrow}</button></div>` : ''}
+          <a class="text-link" href="${w.url}" target="_blank" rel="noopener">${w.app ? 'Open demo' : w.label === 'Concept' ? 'View concept' : 'Open site'} ${ico.arrow}</a></div>`).join('')}
+        ${n > 1 ? `<div class="deck-nav" hidden><button type="button" class="deck-btn" data-dir="-1" aria-label="Previous ${items[0].app ? 'web app' : cat + ' site'}">${ico.arrow}</button><span class="pos" aria-live="polite">1 / ${n}</span><button type="button" class="deck-btn" data-dir="1" aria-label="Next ${items[0].app ? 'web app' : cat + ' site'}">${ico.arrow}</button></div>` : ''}
       </section>`; }).join('')}
     </div>
   </div>
@@ -334,7 +341,7 @@ let html = page('c')
   .replace('alt="" class="on">', 'alt="" class="on" fetchpriority="high">');
 for (const f of ['base.css', 'menu.js', 'decks.js', 'favicon.svg', 'kristy.jpg', 'kristy-cut.webp']) fs.copyFileSync(path.join(__dirname, 'shared', f), path.join(assets, f));
 for (const f of ['style.css', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'c', f), path.join(assets, f));
-for (const w of WORK) for (const v of ['d', 'd-sm', 'm', 'm-sm']) {
+for (const w of WORK) for (const v of w.app ? ['d-sm', 'm-sm'] : ['d', 'd-sm', 'm', 'm-sm']) {
   const f = path.join(__dirname, 'shared/work', `${w.key}-${v}.webp`);
   if (!fs.existsSync(f)) throw new Error(`Missing ${w.key}-${v}.webp: run python portfolio-drafts/make-thumbs.py`);
   fs.copyFileSync(f, path.join(assets, 'work', `${w.key}-${v}.webp`));
