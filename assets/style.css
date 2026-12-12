@@ -6,7 +6,7 @@
 ::selection{background:#F26B2A;color:#1A0E06}
 html{scrollbar-color:#433D37 #141210;caret-color:#FF8A4C}
 h1,h2,h3,h4{font-weight:700}
-.logo{font-weight:700;letter-spacing:-.02em}.logo em{font-style:normal;color:var(--accent)}
+.logo{font-weight:700;letter-spacing:-.02em;display:inline-flex!important;align-items:baseline!important;gap:.32em!important}.logo .kmark{width:.67em;height:.71em;flex:none}.logo em{font-style:normal;color:var(--accent)}
 .section-head h2{margin-top:0}
 .price-meta strong,.plan-price strong,.addons dt span,.from dd,.ping time,.stage-cap,.url{font-family:var(--mono);font-feature-settings:"tnum"}
 .price-meta strong,.plan-price strong{font-weight:500;letter-spacing:-.03em}
