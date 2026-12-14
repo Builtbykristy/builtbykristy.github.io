@@ -85,7 +85,7 @@ h1{font-size:clamp(40px,7.2vw,76px);line-height:1.03;letter-spacing:-.03em;margi
 
 /* services */
 .svc-grid{display:grid;gap:24px}
-@media (min-width:768px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:768px){.svc-grid{grid-template-columns:1fr 1fr}.svc-wide{grid-column:1/-1}.svc-wide ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
 .svc{padding:32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
 .svc .num{font-size:14px;font-weight:600;color:var(--accent-text)}
 .svc h3{font-size:28px;letter-spacing:-.02em;margin:10px 0 10px}
