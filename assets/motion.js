@@ -54,4 +54,15 @@
       if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('pending'); c.querySelector('.deck-stack').style.transitionDelay = (n % 3) * 90 + 'ms'; io.observe(c); }
     });
   }
+  // ---- tool cards rise in one after another, logos pop ----
+  var tools = document.querySelector('.tool-grid');
+  if (tools && root.classList.contains('motion') && 'IntersectionObserver' in window && tools.getBoundingClientRect().top > innerHeight * 0.85) {
+    [].forEach.call(tools.children, function (li, n) { li.style.setProperty('--d', n * 70 + 'ms'); });
+    tools.classList.add('pending');
+    var tio = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      tools.classList.add('seen'); tools.classList.remove('pending'); tio.disconnect();
+    }, { rootMargin: '0px 0px -15% 0px' });
+    tio.observe(tools);
+  }
 })();
