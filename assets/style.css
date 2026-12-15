@@ -109,3 +109,13 @@ h1 em{font-style:normal;color:var(--accent)}
 .about-photo.cutout img:not(.ok){background:url(data:image/webp;base64,UklGRjoCAABXRUJQVlA4WAoAAAAQAAAAFwAAHQAAQUxQSCsBAAABkLNtmyHZ+t+qWh3btm1bP8AIbWYn8jmhHZ3QSk/k0DZCG91V7xv0dPVExAQg1yFrnEXhOrO2bB0MwEYZg7WvJP2+dqwDbIRxOCX5NJH0YQBsnsMm/Q+S6P/rbQtjS1nT6ZenSie6gByHk0qVy1ST4TIWPf8F5inlFdhMBfYqVWTQj3awAEzVE4UYploABzgMY1B0on2oyOxXGud12xhYNP+oEEd9awPrMCUlCwRNh3OY/rxQqtWZoa9DsYPGGVRdlS90BRYG5wsFfWoBg4Y7P4sFyHmw6LPuO4voz+JKiy4X5RVLkn5bXeeW/PaBESQZ9Hm2ab5HDGQcg7Y7jL7jRbIUc1/C1Kk76KE8KTFWcGiy62sILBocxn2QWEYs80pYzqFBnmU9rYTlBQBWUDgg6AAAAPAFAJ0BKhgAHgA+7WKnTqmlIyIwGAwBMB2JbAC2yYxEbfaSYqZY2lGzv3Ibsjj3mSARzlyHa5AAAP7yrwzMw966ohUDKnj/VbXTtKCzo8+cCJEp9J65iiuTtweaSuRSRsch34YvedoLZCl0L2Jq3JfLLTaNjTgwAeR3CsuAQ85mCmrf1kf7H17NA95vM+rWw1C+g33slgmGpIvD07lWFF4kwYT5A9GTuzVXd41w/II5wVXMHtClmX9+WsKTHI6xZtWdke/Mdal89Zo0v25T/drpBcRbCpop07BSOtPGFXn7cxOgAynQgAA=) center/100% 100% no-repeat;filter:blur(6px)}
 .about-photo.cutout img{transition:filter .4s}
 .about-photo.cutout img:not([src]),.about-photo.cutout img{aspect-ratio:600/746}
+.tools .section-head p{color:var(--muted);margin:.5rem 0 0;max-width:60ch}
+.tool-grid{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media (min-width:640px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tool-grid li{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,transform .2s}
+.tool-grid li:hover{border-color:var(--ghost-line);transform:translateY(-2px)}
+.tool-grid svg{flex:none;width:28px;height:28px;color:var(--ink)}
+.tool-mono{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:var(--accent-text);font:700 .72rem/1 'Geist Mono',monospace}
+.tool-grid strong{display:block;font-size:.95rem;font-weight:600;color:var(--ink)}
+.tool-grid small{display:block;font-size:.8rem;color:var(--muted);margin-top:.1rem}
