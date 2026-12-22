@@ -14,7 +14,7 @@
     var i = 0, timer = null, visible = true, DWELL = reduced ? 6000 : 4400;
 
     function load(n) { sets.forEach(function (imgs) { var im = imgs[n]; if (im && im.dataset.src && !im.getAttribute('src')) im.src = im.dataset.src; }); }
-    function show(on) { ping.classList.toggle('show', on); }
+    function show(on) { ping.classList.toggle('show', on); if (on) ping.dispatchEvent(new Event('booking', { bubbles: true })); }
     function swap() {
       var next = (i + 1) % data.length;
       load(next); load((next + 1) % data.length);             // fetch only the shot coming up, not all of them at once
