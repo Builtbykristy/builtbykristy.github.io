@@ -67,6 +67,12 @@ h1{font-size:clamp(42px,5.4vw,70px);line-height:1}
 .tool-grid img{width:28px;height:28px}
 @media (min-width:640px){.tool-grid svg,.tool-grid img{width:32px;height:32px}}
 .tool-grid img{flex:none;object-fit:contain}
+.va-contact{min-width:0}@media (min-width:768px){.va-contact{justify-self:end}}.va-contact .cta-actions{justify-content:flex-start}
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;color:#141210}
+.mail-addr{flex-basis:100%;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.mail-btn{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1.5px solid #141210;border-radius:10px;background:transparent;color:#141210;font-family:inherit;font-size:15px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.mail-btn:hover{background:#141210;color:#F3EDE6}
+.mail-said{font-size:14px;font-weight:600}
 /* hero notes: the two things you hand over, already handled */
 .va-photo .note{position:absolute;z-index:2;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:var(--shadow),0 0 0 1px var(--line);font-size:13px;line-height:1.35;color:var(--muted)}
 .va-photo .note b{display:block;color:var(--ink);font-size:14px}
@@ -217,14 +223,27 @@ h1{font-size:clamp(42px,5.4vw,70px);line-height:1}
 
 <section class="cta" id="contact"><div class="wrap cta-inner">
   <div><h2>Tell me what's piling up.</h2><p>Send me the job details or a list of tasks. I can share my resume and answer your questions by email or on a call.</p></div>
-  <div class="cta-actions">
+  <div class="va-contact"><div class="cta-actions">
     <a class="btn btn-primary btn-lg" href="mailto:kristyguyadelapena@gmail.com?subject=Virtual%20assistant%20role">Email me</a>
     <!-- One shared Calendly event ("Intro Call with Kristy") for VA and website calls. Keep this link: the homepage uses it too. -->
     <a class="cta-mail" href="https://calendly.com/builtbykristy/free-website-call" target="_blank" rel="noopener" style="text-decoration:underline">Book an intro call</a>
   </div>
+  <!-- "Email me" needs a mail app on the visitor's device. These work without one. -->
+  <div class="mail-row"><span class="mail-addr">kristyguyadelapena@gmail.com</span>
+    <button type="button" class="mail-btn" id="copy-mail">Copy address</button>
+    <a class="mail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kristyguyadelapena@gmail.com&amp;su=Virtual%20assistant%20role" target="_blank" rel="noopener">Open in Gmail</a>
+    <span class="mail-said" role="status"></span></div></div>
 </div></section>
 </main>
 <footer class="site-footer" style="padding-top:28px"><div class="wrap foot-base" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 Kristy Dela Peña</span><a href="mailto:kristyguyadelapena@gmail.com">kristyguyadelapena@gmail.com</a></div></footer>
 <script src="../assets/menu.js" defer></script><script src="va.js" defer></script>
+<script>
+document.getElementById('copy-mail').addEventListener('click',function(){
+  var said=document.querySelector('.mail-said'),addr=document.querySelector('.mail-addr');
+  function pick(){getSelection().selectAllChildren(addr);said.textContent='Press Ctrl+C to copy'}
+  if(!navigator.clipboard)return pick();
+  navigator.clipboard.writeText(addr.textContent).then(function(){said.textContent='Copied';setTimeout(function(){said.textContent=''},2500)},pick);
+});
+</script>
 </body>
 </html>
